@@ -1,0 +1,2322 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VERDANT PULSE — Nature as Mirror, Memory & Refuge</title>
+
+  <!-- Google Fonts: Fraunces (Editorial Display) & Plus Jakarta Sans (Clean Modern UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tone.js for Synthesized Ambient Forest Soundscape -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            moss: '#546B41',
+            herb: '#99AD7A',
+            sand: '#DCCCAC',
+            cream: '#FFF8EC',
+            drysage: '#CCD5AE',
+            beige: '#E9EDC9',
+            cornsilk: '#FEFAE0',
+            papaya: '#FAEDCD',
+            bronze: '#D4A373',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      /* OKLCH Perceptually Uniform Botanical Palette */
+      --c-moss: oklch(0.49 0.08 131);
+      --c-herb: oklch(0.71 0.08 127);
+      --c-drysage: oklch(0.84 0.06 122);
+      --c-beige: oklch(0.93 0.05 116);
+      --c-cornsilk: oklch(0.98 0.04 103);
+      --c-papaya: oklch(0.94 0.05 85);
+      --c-bronze: oklch(0.75 0.09 68);
+      --c-cream: oklch(0.98 0.02 88);
+      --c-ink: oklch(0.24 0.04 132);
+      --c-ink-soft: oklch(0.38 0.04 130);
+
+      /* Nested Superellipse Radii */
+      --radius-outer: 2rem;
+      --pad-outer: 1.5rem;
+      --radius-inner: calc(var(--radius-outer) - 0.65rem);
+      --border-alpha: rgb(42 54 33 / 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--c-ink);
+      background-color: #FFF8EC;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    /* Animated OKLCH Moving Gradient Background */
+    .oklch-animated-bg {
+      background: linear-gradient(
+        125deg in oklch,
+        oklch(0.98 0.04 103),
+        oklch(0.93 0.05 116),
+        oklch(0.84 0.06 122),
+        oklch(0.94 0.05 85),
+        oklch(0.75 0.09 68 / 0.45),
+        oklch(0.71 0.08 127 / 0.55)
+      );
+      background-size: 320% 320%;
+      animation: verdantFlow 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes verdantFlow {
+      0% { background-position: 0% 25%; }
+      50% { background-position: 100% 75%; }
+      100% { background-position: 20% 100%; }
+    }
+
+    /* Ambient Page Canvas Background */
+    .exhibition-bg {
+      background:
+        radial-gradient(circle at 12% 10% in oklch, oklch(0.84 0.06 122 / 0.45), transparent 44%),
+        radial-gradient(circle at 88% 22% in oklch, oklch(0.94 0.05 85 / 0.75), transparent 46%),
+        radial-gradient(circle at 75% 75% in oklch, oklch(0.75 0.09 68 / 0.25), transparent 48%),
+        radial-gradient(circle at 18% 85% in oklch, oklch(0.93 0.05 116 / 0.65), transparent 50%),
+        #FFF8EC;
+    }
+
+    /* Fractal Grain Texture Overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    .hero-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.08;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='heroNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23heroNoise)'/%3E%3C/svg%3E");
+    }
+
+    /* Glassmorphic Superellipse Cards */
+    .glass-prism {
+      background: linear-gradient(
+        145deg in oklch,
+        oklch(0.99 0.015 95 / 0.72),
+        oklch(0.96 0.03 95 / 0.52)
+      );
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgb(84 107 65 / 0.16);
+      box-shadow:
+        0 20px 45px -18px rgb(52 68 38 / 0.14),
+        inset 0 1px 0 0 rgb(255 255 255 / 0.75);
+      border-radius: var(--radius-outer);
+    }
+
+    .glass-prism-nested {
+      background: rgb(255 252 244 / 0.58);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgb(84 107 65 / 0.13);
+      border-radius: var(--radius-inner);
+    }
+
+    /* Squircle Icon Boxes */
+    .squircle-box {
+      border-radius: 1.15rem;
+      background: linear-gradient(
+        145deg in oklch,
+        oklch(0.99 0.02 98 / 0.85),
+        oklch(0.93 0.05 116 / 0.65)
+      );
+      border: 1px solid rgb(84 107 65 / 0.16);
+      box-shadow: 0 8px 20px -8px rgb(52 68 38 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.8);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .squircle-box:hover {
+      transform: translateY(-3px) scale(1.03);
+      opacity: 0.92;
+      box-shadow: 0 14px 26px -10px rgb(52 68 38 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.95);
+    }
+
+    /* Buttons that smoothly fade/glow on hover */
+    .btn-verdant {
+      background: linear-gradient(135deg in oklch, oklch(0.49 0.08 131), oklch(0.57 0.08 128));
+      color: #FFF8EC;
+      border: 1px solid rgb(255 255 255 / 0.22);
+      border-radius: 1.1rem;
+      box-shadow: 0 12px 26px -10px rgb(84 107 65 / 0.55);
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .btn-verdant:hover {
+      opacity: 0.86;
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px -10px rgb(84 107 65 / 0.65);
+    }
+
+    .btn-soft {
+      background: rgb(255 250 236 / 0.72);
+      color: #3B4C2D;
+      border: 1px solid rgb(84 107 65 / 0.18);
+      border-radius: 1rem;
+      transition: opacity 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .btn-soft:hover {
+      opacity: 0.82;
+      background: rgb(233 237 201 / 0.85);
+      transform: translateY(-1px);
+    }
+
+    /* Scroll Fade-in Animation */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Horizontal Carousel Edge Mask */
+    .swatch-carousel-mask {
+      mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAEDCD;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #99AD7A;
+      border-radius: 9999px;
+      border: 2px solid #FAEDCD;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #546B41;
+    }
+
+    /* Audio Visualizer Bars */
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.28); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqPulse 1.1s ease-in-out infinite;
+    }
+    .eq-paused .eq-bar {
+      animation-play-state: paused;
+      transform: scaleY(0.25);
+    }
+
+    /* Drawing Canvas Cursor & Surface */
+    #botanicalCanvas {
+      touch-action: none;
+      cursor: crosshair;
+    }
+  </style>
+</head>
+<body class="exhibition-bg antialiased selection:bg-[#CCD5AE] selection:text-[#2B3820]">
+
+  <!-- Subtle Global Fractal Grain Overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Toast Notification Banner (Replaces alert) -->
+  <div id="toastBanner" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="glass-prism px-4 py-3 flex items-center gap-3 shadow-lg border border-[#546B41]/25 bg-[#FEFAE0]/95">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#546B41]"></span>
+      <p id="toastMessage" class="text-sm font-medium text-[#2D3A22]">Notification</p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. OPENING LANDING PAGE (100dvh Moving OKLCH Gradient + Grain)         -->
+  <!-- ===================================================================== -->
+  <section id="openingPage" class="relative min-h-[100dvh] w-full oklch-animated-bg flex flex-col justify-between p-4 sm:p-8 overflow-hidden">
+    <div class="hero-grain" aria-hidden="true"></div>
+
+    <!-- Decorative Floating Botanical Orbs -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#99AD7A]/30 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-10 -right-20 w-96 h-96 rounded-full bg-[#D4A373]/30 blur-3xl"></div>
+
+    <!-- Top Bar with Dedicated Top-Left Logo Slot -->
+    <header class="relative z-10 max-w-7xl w-full mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <label for="heroLogoInput" title="VERDANT PULSE Logo (Click to preview custom emblem)" class="group cursor-pointer glass-prism !rounded-2xl px-3.5 py-2.5 flex items-center gap-3 border border-[#546B41]/30 hover:border-[#546B41] transition-all">
+          <div id="heroLogoPreview" class="w-10 h-10 rounded-xl bg-[#E9EDC9]/90 border border-[#546B41]/20 flex items-center justify-center overflow-hidden shrink-0">
+            <img src="https://i.imgur.com/DepaNlX.png" onerror="this.onerror=null;this.src='https://i.imgur.com/DepaNlX.jpg';" referrerpolicy="no-referrer" alt="VERDANT PULSE Logo" class="w-full h-full object-cover" />
+          </div>
+          <div class="text-left">
+            <span class="block text-[10px] font-bold uppercase tracking-widest text-[#546B41]">VERDANT PULSE</span>
+            <span class="block text-xs font-medium text-[#3E4E30]">Curatorial Collective</span>
+          </div>
+          <input id="heroLogoInput" type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
+        </label>
+      </div>
+
+      <div class="hidden sm:flex items-center gap-2 glass-prism !rounded-full px-4 py-2 text-xs font-semibold text-[#3D4D2E]">
+        <span class="w-2 h-2 rounded-full bg-[#546B41] animate-pulse"></span>
+        <span>Performance Task 2 • Digital Art Programming Proposal</span>
+      </div>
+    </header>
+
+    <!-- Center Hero Superellipse Glass Card -->
+    <main class="relative z-10 max-w-4xl w-full mx-auto my-auto py-8">
+      <div class="glass-prism p-6 sm:p-12 md:p-14 text-center relative overflow-hidden">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#E9EDC9]/85 border border-[#546B41]/20 text-xs font-semibold uppercase tracking-widest text-[#435633] mb-6">
+          <span>Interactive Digital Exhibition &amp; Curatorial Archive</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-[#25321B] leading-[1.06]">
+          VERDANT PULSE
+        </h1>
+        <p class="font-display italic text-xl sm:text-2xl md:text-3xl text-[#546B41] mt-3">
+          Nature as Mirror, Memory &amp; Refuge
+        </p>
+
+        <p class="max-w-2xl mx-auto mt-6 text-sm sm:text-base md:text-lg text-[#38462C] leading-relaxed">
+          An interactive web-based art programming proposal exploring how five distinct artists interpret the living world—revealing nature not merely as scenery, but as an emotional mirror, a vessel of cultural memory, and a shared ecological sanctuary.
+        </p>
+
+        <!-- Palette Pill Strip -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5" aria-label="Exhibition Earthy Color Swatches">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/60 border border-black/10">
+            <span class="w-3 h-3 rounded-full bg-[#546B41]"></span>Deep Moss
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/60 border border-black/10">
+            <span class="w-3 h-3 rounded-full bg-[#99AD7A]"></span>Herb Leaf
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/60 border border-black/10">
+            <span class="w-3 h-3 rounded-full bg-[#CCD5AE]"></span>Dry Sage
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/60 border border-black/10">
+            <span class="w-3 h-3 rounded-full bg-[#E9EDC9]"></span>Soft Beige
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/60 border border-black/10">
+            <span class="w-3 h-3 rounded-full bg-[#FAEDCD]"></span>Papaya Whip
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/60 border border-black/10">
+            <span class="w-3 h-3 rounded-full bg-[#D4A373]"></span>Light Bronze
+          </span>
+        </div>
+
+        <!-- Primary CTA Button -->
+        <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button onclick="enterExhibition()" class="btn-verdant w-full sm:w-auto px-8 py-4 text-base font-semibold flex items-center justify-center gap-3 cursor-pointer">
+            <span>Enter the Digital Exhibition</span>
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </button>
+          <button onclick="enterExhibition('gallery-section')" class="btn-soft w-full sm:w-auto px-6 py-4 text-sm font-semibold cursor-pointer">
+            Jump to 5-Artist Collection (6 Works)
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Scroll Cue -->
+    <footer class="relative z-10 max-w-7xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#3D4D2E]/85">
+      <span>Curated by Tulagan, Bernardino, Ebreo &amp; Quetulio</span>
+      <button onclick="enterExhibition()" class="inline-flex items-center gap-1.5 font-semibold hover:opacity-75 transition-opacity cursor-pointer">
+        <span>Scroll or Click to Explore Proposal</span>
+        <svg class="w-4 h-4 animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
+      </button>
+    </footer>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. STICKY GLASS HEADER + SQUIRCLE ICON NAVIGATION HUB                 -->
+  <!-- ===================================================================== -->
+  <div id="mainExhibitionWrapper" class="relative z-20">
+    <nav class="sticky top-3 z-30 max-w-7xl mx-auto px-4 sm:px-6 pt-3">
+      <div class="glass-prism !rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3">
+        <!-- Top-Left Persistent Logo Slot -->
+        <div class="flex items-center gap-3">
+          <label for="navLogoInput" title="VERDANT PULSE Logo" class="cursor-pointer flex items-center gap-2.5 group">
+            <div id="navLogoPreview" class="w-10 h-10 rounded-xl bg-[#FAEDCD] border border-[#546B41]/30 flex items-center justify-center overflow-hidden shrink-0 group-hover:border-[#546B41] transition-colors">
+              <img src="https://i.imgur.com/DepaNlX.png" onerror="this.onerror=null;this.src='https://i.imgur.com/DepaNlX.jpg';" referrerpolicy="no-referrer" alt="VERDANT PULSE Logo" class="w-full h-full object-cover" />
+            </div>
+            <div class="hidden md:block">
+              <span class="font-display font-bold text-base text-[#25321B] block leading-none">VERDANT PULSE</span>
+              <span class="text-[11px] text-[#546B41] font-medium">Digital Art Proposal</span>
+            </div>
+            <input id="navLogoInput" type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
+          </label>
+        </div>
+
+        <!-- Clickable Squircle Icon Boxes Redirecting to Website Sections -->
+        <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-1">
+          <a href="#overview-section" class="squircle-box px-3 py-2 flex items-center gap-2 text-xs font-semibold text-[#2E3C22] shrink-0" title="Program Overview">
+            <svg class="w-4 h-4 text-[#546B41]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span class="hidden sm:inline">Overview</span>
+          </a>
+          <a href="#narrative-section" class="squircle-box px-3 py-2 flex items-center gap-2 text-xs font-semibold text-[#2E3C22] shrink-0" title="Curatorial Narrative">
+            <svg class="w-4 h-4 text-[#546B41]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span class="hidden sm:inline">Narrative</span>
+          </a>
+          <a href="#gallery-section" class="squircle-box px-3 py-2 flex items-center gap-2 text-xs font-semibold text-[#2E3C22] shrink-0" title="Artwork Collection">
+            <svg class="w-4 h-4 text-[#546B41]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            <span class="hidden sm:inline">Artworks (7)</span>
+          </a>
+          <a href="#engagement-section" class="squircle-box px-3 py-2 flex items-center gap-2 text-xs font-semibold text-[#2E3C22] shrink-0" title="Public Engagement">
+            <svg class="w-4 h-4 text-[#546B41]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="hidden sm:inline">Engagement</span>
+          </a>
+          <a href="#team-section" class="squircle-box px-3 py-2 flex items-center gap-2 text-xs font-semibold text-[#2E3C22] shrink-0" title="Curatorial Team">
+            <svg class="w-4 h-4 text-[#546B41]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+            <span class="hidden sm:inline">Team</span>
+          </a>
+          <a href="#citations-section" class="squircle-box px-3 py-2 flex items-center gap-2 text-xs font-semibold text-[#2E3C22] shrink-0" title="Sources & Citations">
+            <svg class="w-4 h-4 text-[#546B41]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span class="hidden sm:inline">Sources</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- QUICK DIRECTORY: CLICKABLE SQUIRCLE ICON BOXES                      -->
+    <!-- =================================================================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-4 reveal-on-scroll">
+      <div class="glass-prism p-5 sm:p-7">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#546B41]">Interactive Wayfinding</span>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-[#25321B]">Explore the Proposal &amp; Virtual Gallery</h2>
+          </div>
+          <span class="text-xs text-[#4B5D3B]">Select any squircle icon box to navigate directly</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+          <a href="#overview-section" class="squircle-box p-4 flex flex-col items-start gap-3 group">
+            <div class="w-11 h-11 rounded-2xl bg-[#546B41]/12 text-[#546B41] flex items-center justify-center group-hover:bg-[#546B41] group-hover:text-[#FFF8EC] transition-colors">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <div>
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-[#546B41]">01 • Insights</span>
+              <span class="font-display font-semibold text-sm text-[#25321B]">Program Overview</span>
+            </div>
+          </a>
+
+          <a href="#narrative-section" class="squircle-box p-4 flex flex-col items-start gap-3 group">
+            <div class="w-11 h-11 rounded-2xl bg-[#99AD7A]/20 text-[#455934] flex items-center justify-center group-hover:bg-[#546B41] group-hover:text-[#FFF8EC] transition-colors">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <div>
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-[#546B41]">02 • Big Idea</span>
+              <span class="font-display font-semibold text-sm text-[#25321B]">Curatorial Narrative</span>
+            </div>
+          </a>
+
+          <a href="#gallery-section" class="squircle-box p-4 flex flex-col items-start gap-3 group">
+            <div class="w-11 h-11 rounded-2xl bg-[#D4A373]/25 text-[#6D4C2B] flex items-center justify-center group-hover:bg-[#546B41] group-hover:text-[#FFF8EC] transition-colors">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+            </div>
+            <div>
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-[#546B41]">03 • Collection</span>
+              <span class="font-display font-semibold text-sm text-[#25321B]">5 Artists • 7 Works</span>
+            </div>
+          </a>
+
+          <a href="#engagement-section" class="squircle-box p-4 flex flex-col items-start gap-3 group">
+            <div class="w-11 h-11 rounded-2xl bg-[#CCD5AE]/45 text-[#3F5130] flex items-center justify-center group-hover:bg-[#546B41] group-hover:text-[#FFF8EC] transition-colors">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M12 12 2.1 9.1"/><path d="m12 12 3.9 7.8"/></svg>
+            </div>
+            <div>
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-[#546B41]">04 • Activities</span>
+              <span class="font-display font-semibold text-sm text-[#25321B]">Public Engagement</span>
+            </div>
+          </a>
+
+          <a href="#team-section" class="squircle-box p-4 flex flex-col items-start gap-3 group">
+            <div class="w-11 h-11 rounded-2xl bg-[#FAEDCD] text-[#6B4E2E] flex items-center justify-center group-hover:bg-[#546B41] group-hover:text-[#FFF8EC] transition-colors">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-[#546B41]">05 • Collective</span>
+              <span class="font-display font-semibold text-sm text-[#25321B]">4 Team Members</span>
+            </div>
+          </a>
+
+          <a href="#citations-section" class="squircle-box p-4 flex flex-col items-start gap-3 group">
+            <div class="w-11 h-11 rounded-2xl bg-[#E9EDC9] text-[#435633] flex items-center justify-center group-hover:bg-[#546B41] group-hover:text-[#FFF8EC] transition-colors">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <div>
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-[#546B41]">06 • Archive</span>
+              <span class="font-display font-semibold text-sm text-[#25321B]">Sources &amp; Citations</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- COMPONENT I: OVERVIEW OF THE ART PROGRAM                            -->
+    <!-- =================================================================== -->
+    <section id="overview-section" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 reveal-on-scroll">
+      <div class="glass-prism p-6 sm:p-10 md:p-12">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#546B41]/15 pb-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-[#CCD5AE]/55 text-xs font-bold uppercase tracking-widest text-[#3B4C2D] mb-2">
+              Component I • Overview of the Art Program
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#25321B]">
+              VERDANT PULSE: Nature as Mirror, Memory &amp; Refuge
+            </h2>
+          </div>
+          <span class="px-4 py-2 rounded-2xl bg-[#FAEDCD]/90 border border-[#D4A373]/30 text-xs font-semibold text-[#5E4224]">
+            Format: Interactive Digital Exhibition &amp; Virtual Gallery
+          </span>
+        </div>
+
+        <!-- Program Description & Rationale Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
+          <div class="glass-prism-nested p-6">
+            <div class="flex items-center gap-2.5 mb-3">
+              <span class="w-8 h-8 rounded-xl bg-[#546B41] text-[#FFF8EC] flex items-center justify-center font-bold text-xs">01</span>
+              <h3 class="font-display text-xl font-bold text-[#25321B]">Program Description &amp; Audience Experience</h3>
+            </div>
+            <p class="text-sm sm:text-base text-[#37462B] leading-relaxed">
+              <strong>VERDANT PULSE</strong> is a web-based interactive digital exhibition and virtual curatorial publication uniting <strong>seven nature-centered artworks across five distinct artists</strong> (featuring two dual-work artists—Phil Lambert and Ryard Josh Adorabl—alongside three solo artists: Andy Goldsworthy, Richard Long, and Kirsten Kurtz). Visitors navigate an atmospheric, tactile digital gallery where each piece is paired with curatorial annotations, formal visual breakdowns, artist context, and participatory digital reflections—allowing audiences to experience art slowly and intentionally from any screen.
+            </p>
+          </div>
+
+          <div class="glass-prism-nested p-6">
+            <div class="flex items-center gap-2.5 mb-3">
+              <span class="w-8 h-8 rounded-xl bg-[#99AD7A] text-[#222E18] flex items-center justify-center font-bold text-xs">02</span>
+              <h3 class="font-display text-xl font-bold text-[#25321B]">Rationale: Why This Program Matters Now</h3>
+            </div>
+            <p class="text-sm sm:text-base text-[#37462B] leading-relaxed">
+              In an era of rapid urbanization, screen fatigue, and escalating ecological anxiety, human beings increasingly experience nature at a distance. While landscapes are often treated as passive scenic backdrops, art transforms the natural world into an active dialogue. Developing this digital exhibition bridges accessible web technology with ecological contemplation—demonstrating how diverse artistic voices use organic motifs to examine identity, heritage, healing, and environmental stewardship.
+            </p>
+          </div>
+        </div>
+
+        <!-- Objectives & Target Audience -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+          <div class="lg:col-span-7 glass-prism-nested p-6">
+            <div class="flex items-center gap-2.5 mb-4">
+              <span class="w-8 h-8 rounded-xl bg-[#D4A373] text-[#281C0E] flex items-center justify-center font-bold text-xs">03</span>
+              <h3 class="font-display text-xl font-bold text-[#25321B]">Program Objectives</h3>
+            </div>
+            <ul class="space-y-3 text-sm sm:text-base text-[#37462B]">
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-[#546B41] shrink-0"></span>
+                <span><strong>Synthesize Diverse Perspectives:</strong> Examine how five artists across varied styles and mediums interpret the shared denominator of <em>nature</em>.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-[#546B41] shrink-0"></span>
+                <span><strong>Deepen Visual Literacy:</strong> Equip viewers to read color, organic form, symbolism, and materiality beyond surface beauty.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-[#546B41] shrink-0"></span>
+                <span><strong>Foster Accessible Digital Engagement:</strong> Provide non-face-to-face interactive tools so remote audiences can co-create, reflect, and converse with the exhibition.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-[#546B41] shrink-0"></span>
+                <span><strong>Inspire Ecological Empathy:</strong> Encourage visitors to recognize their own lived relationship with local environments and natural spaces.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-5 glass-prism-nested p-6 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#546B41]">04 • Target Audience</span>
+              <h3 class="font-display text-xl font-bold text-[#25321B] mt-1 mb-2">Who This Program Is For</h3>
+              <p class="text-sm text-[#37462B] leading-relaxed">
+                Designed for high school and college students, art appreciation and humanities learners, educators, young creatives, and curious digital visitors of all ages—whether they are exploring contemporary art for the first time or looking for fresh ecological and cultural perspectives.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-[#546B41]/12 text-xs text-[#4C5F3C] font-medium">
+              Accessible on mobile, tablet &amp; desktop • No prior art theory required
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- COMPONENT II: CURATORIAL NARRATIVE / THEME / BIG IDEA              -->
+    <!-- =================================================================== -->
+    <section id="narrative-section" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 reveal-on-scroll">
+      <div class="glass-prism p-6 sm:p-10 md:p-12">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#FAEDCD] border border-[#D4A373]/30 text-xs font-bold uppercase tracking-widest text-[#6B4E2E] mb-2">
+          Component II • Curatorial Narrative / Theme / Big Idea
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#25321B]">
+          Why “Nature” Is Not Just Scenery: A Living Mirror, Memory &amp; Refuge
+        </h2>
+
+        <div class="mt-6 glass-prism-nested p-6 sm:p-8 bg-[#FEFAE0]/75">
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-[#25321B] mb-2">
+            Central Thesis &amp; Perspective
+          </h3>
+          <p class="text-sm sm:text-base text-[#354627] leading-relaxed">
+            Rather than treating nature as a broad or merely decorative backdrop, our curatorial narrative asserts that <strong>nature operates as an active psychological mirror, a repository of human and ecological memory, and a vital refuge</strong>. Across five artists and seven works, organic imagery becomes a lens through which artists examine human vulnerability, cultural heritage, sensory stillness, and environmental responsibility.
+          </p>
+        </div>
+
+        <!-- Three Thematic Pillars -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-6">
+          <div class="glass-prism-nested p-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#546B41]">Pillar I • Philosophical &amp; Personal Lens</span>
+            <h3 class="font-display text-xl font-bold text-[#25321B] mt-1 mb-2">Nature as Mirror</h3>
+            <p class="text-sm text-[#37462B] leading-relaxed">
+              Shifting light, weather, seasons, and botanical growth reflect inner human states—quietude, longing, transformation, and resilience—allowing viewers to see their own emotions echoed in the living world.
+            </p>
+          </div>
+
+          <div class="glass-prism-nested p-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#546B41]">Pillar II • Cultural &amp; Historical Lens</span>
+            <h3 class="font-display text-xl font-bold text-[#25321B] mt-1 mb-2">Nature as Memory</h3>
+            <p class="text-sm text-[#37462B] leading-relaxed">
+              Landscapes carry personal and collective histories. Whether rooted in indigenous ecological reverence, childhood places, or changing environments, these seven artworks preserve visual memories of land and heritage across time.
+            </p>
+          </div>
+
+          <div class="glass-prism-nested p-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#546B41]">Pillar III • Social &amp; Ecological Lens</span>
+            <h3 class="font-display text-xl font-bold text-[#25321B] mt-1 mb-2">Nature as Refuge</h3>
+            <p class="text-sm text-[#37462B] leading-relaxed">
+              In response to modern overstimulation and environmental fragility, each piece offers a restorative sanctuary—asking viewers to pause, notice subtle textures, and reconsider our ethical responsibility toward the living world.
+            </p>
+          </div>
+        </div>
+
+        <!-- Deeper Curatorial Synthesis -->
+        <div class="mt-6 glass-prism-nested p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+          <div>
+            <h3 class="font-display text-xl font-bold text-[#25321B] mb-2">How the Seven Works Converse With One Another</h3>
+            <p class="text-sm sm:text-base text-[#37462B] leading-relaxed">
+              Rather than presenting disconnected nature scenes, our curatorial sequence is structured as a dialogue across earth, soil, and stone: beginning with <strong>Phil Lambert’s two soil studies</strong>—which bridge monumental climate advocacy with intimate botanical micro-observation—followed by <strong>Ryard Josh Adorabl’s two Filipino soil protest works</strong> that ground civic justice in literal earth, and expanding into the sculptural stone installations of <strong>Andy Goldsworthy</strong> and <strong>Richard Long</strong> alongside <strong>Kirsten Kurtz’s</strong> soil-pigment celebration of indigenous agricultural heritage.
+            </p>
+          </div>
+          <div class="bg-[#E9EDC9]/75 border border-[#546B41]/15 rounded-2xl p-5">
+            <span class="block text-xs font-bold uppercase tracking-widest text-[#546B41] mb-2">Questions We Invite Our Audience to Ponder</span>
+            <ul class="space-y-2.5 text-sm text-[#2D3B22]">
+              <li>• How does an artist’s choice of medium and color transform a familiar landscape into an emotional state?</li>
+              <li>• What natural places anchor your own sense of identity, calm, or belonging?</li>
+              <li>• If nature is both mirror and refuge, what does our treatment of the environment reveal about us?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- COMPONENT III: ARTWORK COLLECTION (5 ARTISTS, 7 ARTWORKS)           -->
+    <!-- =================================================================== -->
+    <section id="gallery-section" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 reveal-on-scroll">
+      <div class="glass-prism p-6 sm:p-10 md:p-12">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#546B41]/15 pb-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-[#CCD5AE]/65 text-xs font-bold uppercase tracking-widest text-[#354627] mb-2">
+              Component III • Curated Artwork Collection
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#25321B]">
+              Five Artists, Seven Botanical &amp; Soil-Based Works
+            </h2>
+            <p class="text-sm sm:text-base text-[#435434] mt-2 max-w-2xl">
+              Featuring <strong>5 artists</strong> united by the common denominator of <strong>Nature &amp; Earth</strong>—including <strong>2 featured works each by Phil Lambert and Ryard Josh Adorabl</strong> (4 works) plus <strong>1 featured work each by Andy Goldsworthy, Richard Long, and Kirsten Kurtz</strong> (3 works). Click any card to inspect all 9 curatorial proposal fields.
+            </p>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter Artworks">
+            <button onclick="filterArtworks('all')" id="filter-all" class="btn-verdant px-4 py-2 text-xs font-semibold cursor-pointer">All 7 Works</button>
+            <button onclick="filterArtworks('featured-duo')" id="filter-featured-duo" class="btn-soft px-4 py-2 text-xs font-semibold cursor-pointer">Dual Artists: Lambert &amp; Adorabl (4)</button>
+            <button onclick="filterArtworks('solo-series')" id="filter-solo-series" class="btn-soft px-4 py-2 text-xs font-semibold cursor-pointer">Solo Artists: Goldsworthy, Long &amp; Kurtz (3)</button>
+          </div>
+        </div>
+
+        <!-- 7 Artwork Cards Grid -->
+        <div id="artworkGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+          <!-- Populated dynamically by JavaScript for clean state & modal syncing -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- COMPONENT VI: DIGITAL PUBLIC ENGAGEMENT (4 INTERACTIVE ACTIVITIES)  -->
+    <!-- =================================================================== -->
+    <section id="engagement-section" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 reveal-on-scroll">
+      <div class="glass-prism p-6 sm:p-10 md:p-12">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#E9EDC9] border border-[#546B41]/20 text-xs font-bold uppercase tracking-widest text-[#3D4F2E] mb-2">
+          Component VI • Digital Public Engagement
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#25321B]">
+          Interactive Online Public Programs
+        </h2>
+        <p class="text-sm sm:text-base text-[#435434] mt-2 max-w-3xl">
+          Designed specifically for a web-based digital exhibition (non-face-to-face), these four participatory online activities invite visitors to reflect, listen, photograph, and illustrate from anywhere.
+        </p>
+
+        <!-- Four Public Engagement Activity Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+          <!-- Activity 1 -->
+          <article class="glass-prism-nested p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full bg-[#546B41] text-[#FFF8EC] text-xs font-bold">Activity 01 • Interactive Board</span>
+                <span class="w-9 h-9 rounded-xl bg-[#CCD5AE]/60 text-[#3B4C2D] flex items-center justify-center">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-[#25321B] mb-3">
+                “Roots &amp; Reflections”: Digital Botanical Memory Wall
+              </h3>
+              <div class="space-y-2.5 text-sm text-[#37462B]">
+                <p><strong class="text-[#25321B]">Description:</strong> An interactive digital terrarium wall embedded on the website where visitors “plant” virtual botanical leaves containing a personal memory, poem, or reflection triggered by one of the six artworks.</p>
+                <p><strong class="text-[#25321B]">Objectives:</strong> Encourage slow, mindful contemplation of the artworks and foster a collective digital archive of human-nature memories.</p>
+                <p><strong class="text-[#25321B]">Target Participants:</strong> All online exhibition visitors, students, and casual web browsers seeking a reflective, low-barrier creative pause.</p>
+                <p><strong class="text-[#25321B]">Connection to Theme:</strong> Directly embodies <em>“Nature as Memory”</em>—proving that landscapes live on inside personal and shared human stories.</p>
+              </div>
+            </div>
+            <div class="mt-5 pt-4 border-t border-[#546B41]/12">
+              <a href="#live-reflection-wall" class="btn-soft w-full py-2.5 px-4 text-xs font-semibold flex items-center justify-center gap-2">
+                <span>Try Live Reflection Wall Below</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Activity 2: Through the Canopy (WITH INTERACTIVE AUDIO PLAYER) -->
+          <article class="glass-prism-nested p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full bg-[#99AD7A] text-[#1E2915] text-xs font-bold">Activity 02 • Virtual Audio Salon</span>
+                <span class="w-9 h-9 rounded-xl bg-[#FAEDCD] text-[#6B4E2E] flex items-center justify-center">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                </span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-[#25321B] mb-3">
+                “Through the Canopy”: Interactive Audio-Visual Curatorial Walkthrough
+              </h3>
+              <div class="space-y-2.5 text-sm text-[#37462B]">
+                <p><strong class="text-[#25321B]">Description:</strong> A self-paced annotated audio-visual tour paired with an ambient botanical soundscape and guided curatorial narration where visitors explore each ecological motif in depth.</p>
+                <p><strong class="text-[#25321B]">Objectives:</strong> Demystify art analysis, reveal the research behind each artist's process, and immerse visitors in multi-sensory curatorial storytelling.</p>
+                <p><strong class="text-[#25321B]">Target Participants:</strong> Art appreciation students, educators, and curious viewers who enjoy guided storytelling and behind-the-scenes insights.</p>
+                <p><strong class="text-[#25321B]">Connection to Theme:</strong> Transforms passive scrolling into an immersive guided walk through a living ecosystem of ideas, mirroring how attentive observation reveals hidden layers in nature.</p>
+              </div>
+
+              <!-- Interactive Audio Player Widget Inside Activity 02 -->
+              <div class="mt-4 p-4 rounded-2xl bg-[#FEFAE0]/90 border border-[#546B41]/20 shadow-inner">
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <button id="canopyPlayBtn" onclick="toggleCanopyAudio()" class="btn-verdant w-11 h-11 !rounded-full flex items-center justify-center shrink-0 cursor-pointer" aria-label="Play or Pause Through the Canopy Audio Guide">
+                      <svg id="canopyPlayIcon" class="w-5 h-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                      <svg id="canopyPauseIcon" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                    </button>
+                    <div>
+                      <span class="block text-[10px] font-bold uppercase tracking-widest text-[#546B41]">Interactive Audio Guide • Tone.js Soundscape</span>
+                      <span id="canopyTrackTitle" class="font-display font-bold text-sm text-[#25321B]">Chapter I: Nature as Mirror</span>
+                    </div>
+                  </div>
+
+                  <!-- Animated Equalizer -->
+                  <div id="canopyEq" class="eq-paused flex items-end gap-1 h-6 px-2" aria-hidden="true">
+                    <span class="eq-bar w-1 h-4 bg-[#546B41] rounded-full" style="animation-delay: 0s"></span>
+                    <span class="eq-bar w-1 h-6 bg-[#99AD7A] rounded-full" style="animation-delay: 0.2s"></span>
+                    <span class="eq-bar w-1 h-3 bg-[#D4A373] rounded-full" style="animation-delay: 0.4s"></span>
+                    <span class="eq-bar w-1 h-5 bg-[#546B41] rounded-full" style="animation-delay: 0.15s"></span>
+                  </div>
+                </div>
+
+                <!-- Chapter Selector Buttons -->
+                <div class="grid grid-cols-3 gap-1.5 mt-3">
+                  <button onclick="selectCanopyChapter(0)" id="chapBtn0" class="px-2 py-1.5 rounded-xl text-[11px] font-semibold bg-[#546B41] text-[#FFF8EC] transition-colors cursor-pointer">
+                    01. Mirror
+                  </button>
+                  <button onclick="selectCanopyChapter(1)" id="chapBtn1" class="px-2 py-1.5 rounded-xl text-[11px] font-semibold bg-[#E9EDC9] text-[#354627] hover:bg-[#CCD5AE] transition-colors cursor-pointer">
+                    02. Memory
+                  </button>
+                  <button onclick="selectCanopyChapter(2)" id="chapBtn2" class="px-2 py-1.5 rounded-xl text-[11px] font-semibold bg-[#E9EDC9] text-[#354627] hover:bg-[#CCD5AE] transition-colors cursor-pointer">
+                    03. Refuge
+                  </button>
+                </div>
+
+                <!-- Synchronized Narration Transcript Box -->
+                <p id="canopyNarrationText" class="mt-3 text-xs italic text-[#3B4C2D] leading-relaxed bg-white/65 p-2.5 rounded-xl border border-[#546B41]/10">
+                  “Welcome to Through the Canopy. Close your eyes for a moment as wind moves through dry sage and moss—notice how Artist 01’s twin studies mirror quiet introspection and sudden sunlight.”
+                </p>
+
+                <!-- Ambient Controls -->
+                <div class="mt-2.5 flex items-center justify-between gap-2 text-[11px] text-[#4A5C3A]">
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" id="canopyVoiceToggle" checked class="accent-[#546B41] rounded" />
+                    <span>Include Spoken Curator Voice</span>
+                  </label>
+                  <button onclick="triggerWindChime()" class="font-semibold text-[#546B41] hover:underline cursor-pointer">
+                    ✦ Pluck Wind Chime
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-[#546B41]/12">
+              <button onclick="openAudioPreviewModal()" class="btn-soft w-full py-2.5 px-4 text-xs font-semibold cursor-pointer">
+                Open Full Curatorial Script &amp; Audio Notes
+              </button>
+            </div>
+          </article>
+
+          <!-- Activity 3: Eco-Palette & Botanical Postcard -->
+          <article class="glass-prism-nested p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full bg-[#D4A373] text-[#281C0E] text-xs font-bold">Activity 03 • Digital Co-Creation</span>
+                <span class="w-9 h-9 rounded-xl bg-[#E9EDC9] text-[#435633] flex items-center justify-center">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                </span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-[#25321B] mb-3">
+                “Eco-Palette &amp; Botanical Postcard”: Community Digital Zine
+              </h3>
+              <div class="space-y-2.5 text-sm text-[#37462B]">
+                <p><strong class="text-[#25321B]">Description:</strong> An online creative prompt inviting visitors to photograph a plant, shadow, or natural texture from their window or neighborhood, pair it with the exhibition’s earthy color swatches, and submit it to our community digital zine.</p>
+                <p><strong class="text-[#25321B]">Objectives:</strong> Bridge screen-based art viewing with real-world observation of local biodiversity, empowering participants to become visual storytellers.</p>
+                <p><strong class="text-[#25321B]">Target Participants:</strong> Young creatives, student photographers, digital collage hobbyists, and social media communities.</p>
+                <p><strong class="text-[#25321B]">Connection to Theme:</strong> Reinforces <em>“Nature as Refuge”</em>—showing that ecological beauty and sanctuary can be discovered right outside one's doorstep.</p>
+              </div>
+            </div>
+            <div class="mt-5 pt-4 border-t border-[#546B41]/12">
+              <a href="#zine-studio-section" class="btn-soft w-full py-2.5 px-4 text-xs font-semibold flex items-center justify-center gap-2">
+                <span>Submit Photo &amp; Caption to Digital Zine</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Activity 4: Canopy Sketchbook -->
+          <article class="glass-prism-nested p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full bg-[#546B41]/85 text-[#FFF8EC] text-xs font-bold">Activity 04 • Interactive Canvas</span>
+                <span class="w-9 h-9 rounded-xl bg-[#CCD5AE]/70 text-[#2E3C22] flex items-center justify-center">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+                </span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-[#25321B] mb-3">
+                “Canopy Sketchbook”: Interactive Botanical Drawing Studio
+              </h3>
+              <div class="space-y-2.5 text-sm text-[#37462B]">
+                <p><strong class="text-[#25321B]">Description:</strong> A live digital drawing canvas built into the exhibition where visitors illustrate their own nature-inspired artwork using earthy botanical inks, watercolor washes, and organic leaf stamps.</p>
+                <p><strong class="text-[#25321B]">Objectives:</strong> Translate passive art appreciation into hands-on creative expression, allowing participants to experiment with organic forms and earthy color harmony.</p>
+                <p><strong class="text-[#25321B]">Target Participants:</strong> Students, aspiring illustrators, and visitors of all skill levels seeking a calming, tactile creative exercise.</p>
+                <p><strong class="text-[#25321B]">Connection to Theme:</strong> Unites <em>“Mirror, Memory &amp; Refuge”</em> by inviting visitors to visualize their own internal landscape alongside the five featured artists.</p>
+              </div>
+            </div>
+            <div class="mt-5 pt-4 border-t border-[#546B41]/12">
+              <a href="#sketchbook-studio-section" class="btn-soft w-full py-2.5 px-4 text-xs font-semibold flex items-center justify-center gap-2">
+                <span>Launch Botanical Drawing Canvas</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- INTERACTIVE STUDIO A: COMMUNITY DIGITAL ZINE POSTCARD BUILDER     -->
+        <!-- ================================================================= -->
+        <div id="zine-studio-section" class="mt-10 glass-prism-nested p-6 sm:p-8 border border-[#D4A373]/30">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-[#546B41]">Activity 03 Live Studio • Community Digital Zine</span>
+              <h3 class="font-display text-2xl font-bold text-[#25321B]">Eco-Palette &amp; Botanical Postcard Maker</h3>
+              <p class="text-xs sm:text-sm text-[#435434] mt-1">
+                Upload a photo of a plant, shadow, or natural texture from your window or neighborhood, pair it with an exhibition swatch, write your caption, and publish it to our live zine!
+              </p>
+            </div>
+            <button onclick="useSampleZinePhoto()" class="btn-soft px-4 py-2.5 text-xs font-semibold shrink-0 cursor-pointer">
+              ✦ Load Sample Window Leaf Photo
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Left Form Controls -->
+            <form onsubmit="publishZineEntry(event)" class="lg:col-span-5 space-y-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#3B4C2D] mb-1.5">1. Insert Nature Photograph</label>
+                <label for="zinePhotoInput" class="cursor-pointer flex flex-col items-center justify-center p-4 rounded-2xl border-2 border-dashed border-[#546B41]/35 bg-white/60 hover:bg-white/90 transition-colors text-center">
+                  <svg class="w-6 h-6 text-[#546B41] mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <span class="text-xs font-semibold text-[#25321B]">Click to Upload Photo (JPG, PNG, WEBP)</span>
+                  <span id="zineFileName" class="text-[11px] text-[#546B41] mt-0.5">Or use the sample leaf photo button above</span>
+                  <input id="zinePhotoInput" type="file" accept="image/*" class="hidden" onchange="handleZinePhotoUpload(event)" />
+                </label>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#3B4C2D] mb-1.5">2. Pair With Earthy Exhibition Swatch</label>
+                <div class="grid grid-cols-3 gap-2" id="zineSwatchSelector">
+                  <button type="button" onclick="selectZineSwatch('#546B41', 'Deep Moss', '#FFF8EC')" class="zine-swatch-btn ring-2 ring-[#25321B] p-2 rounded-xl bg-[#546B41] text-[#FFF8EC] text-[11px] font-semibold cursor-pointer">Deep Moss</button>
+                  <button type="button" onclick="selectZineSwatch('#99AD7A', 'Herb Leaf', '#1F2B16')" class="zine-swatch-btn p-2 rounded-xl bg-[#99AD7A] text-[#1F2B16] text-[11px] font-semibold cursor-pointer">Herb Leaf</button>
+                  <button type="button" onclick="selectZineSwatch('#CCD5AE', 'Dry Sage', '#25321B')" class="zine-swatch-btn p-2 rounded-xl bg-[#CCD5AE] text-[#25321B] text-[11px] font-semibold cursor-pointer">Dry Sage</button>
+                  <button type="button" onclick="selectZineSwatch('#E9EDC9', 'Soft Beige', '#25321B')" class="zine-swatch-btn p-2 rounded-xl bg-[#E9EDC9] text-[#25321B] text-[11px] font-semibold cursor-pointer">Soft Beige</button>
+                  <button type="button" onclick="selectZineSwatch('#FAEDCD', 'Papaya Whip', '#3E2D18')" class="zine-swatch-btn p-2 rounded-xl bg-[#FAEDCD] text-[#3E2D18] text-[11px] font-semibold cursor-pointer">Papaya Whip</button>
+                  <button type="button" onclick="selectZineSwatch('#D4A373', 'Light Bronze', '#25190C')" class="zine-swatch-btn p-2 rounded-xl bg-[#D4A373] text-[#25190C] text-[11px] font-semibold cursor-pointer">Light Bronze</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="zineAuthorInput" class="block text-xs font-bold uppercase tracking-wider text-[#3B4C2D] mb-1">Your Name</label>
+                  <input id="zineAuthorInput" type="text" required maxlength="35" placeholder="e.g., Sofia M." oninput="updateZineLivePreview()" class="w-full px-3.5 py-2 rounded-xl bg-white/85 border border-[#546B41]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#546B41]" />
+                </div>
+                <div>
+                  <label for="zineTitleInput" class="block text-xs font-bold uppercase tracking-wider text-[#3B4C2D] mb-1">Postcard Title</label>
+                  <input id="zineTitleInput" type="text" required maxlength="45" placeholder="e.g., Afternoon Fern Shadow" oninput="updateZineLivePreview()" class="w-full px-3.5 py-2 rounded-xl bg-white/85 border border-[#546B41]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#546B41]" />
+                </div>
+              </div>
+
+              <div>
+                <label for="zineCaptionInput" class="block text-xs font-bold uppercase tracking-wider text-[#3B4C2D] mb-1">3. Botanical Field Note / Caption</label>
+                <textarea id="zineCaptionInput" rows="2" required maxlength="180" placeholder="Describe where you found this texture and what calm or memory it brings..." oninput="updateZineLivePreview()" class="w-full px-3.5 py-2 rounded-xl bg-white/85 border border-[#546B41]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#546B41]"></textarea>
+              </div>
+
+              <button type="submit" class="btn-verdant w-full py-3 px-5 text-sm font-semibold cursor-pointer">
+                Publish Postcard to Community Zine
+              </button>
+            </form>
+
+            <!-- Right Live Postcard Preview + Community Zine Feed -->
+            <div class="lg:col-span-7 space-y-5">
+              <!-- Live Preview Card -->
+              <div id="zineLiveCard" class="rounded-2xl p-5 transition-colors duration-300 shadow-md border border-black/10" style="background-color: #546B41; color: #FFF8EC;">
+                <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-widest opacity-85 mb-3">
+                  <span>Live Postcard Preview • Issue 01</span>
+                  <span id="zinePreviewSwatchLabel">Swatch: Deep Moss (#546B41)</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                  <div class="sm:col-span-5 aspect-[4/3] rounded-xl overflow-hidden bg-black/15 border border-white/20 flex items-center justify-center">
+                    <img id="zinePreviewImg" alt="Botanical Postcard Preview" class="w-full h-full object-cover hidden" />
+                    <div id="zinePreviewPlaceholder" class="p-4 text-center text-xs opacity-85">
+                      Upload a nature photo or click “Load Sample Window Leaf Photo”
+                    </div>
+                  </div>
+                  <div class="sm:col-span-7">
+                    <h4 id="zinePreviewTitle" class="font-display text-xl font-bold leading-snug">Morning Light on Monstera Leaf</h4>
+                    <p id="zinePreviewCaption" class="text-xs sm:text-sm opacity-90 mt-2 leading-relaxed italic">
+                      “Spotted sunlight tracing the veins of our balcony plant before class—a quiet reminder that growth happens slowly.”
+                    </p>
+                    <p id="zinePreviewAuthor" class="text-xs font-semibold mt-3 opacity-85">— Curatorial Guest</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Published Zine Entries -->
+              <div>
+                <span class="block text-xs font-bold uppercase tracking-wider text-[#546B41] mb-2.5">Recent Community Zine Submissions</span>
+                <div id="zineFeedGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div class="rounded-2xl p-4 bg-[#FAEDCD]/85 border border-[#D4A373]/30">
+                    <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#5E4224] mb-1.5">
+                      <span>Papaya Whip • #FAEDCD</span>
+                      <span>By Lianne T.</span>
+                    </div>
+                    <h5 class="font-display font-bold text-sm text-[#25321B]">Golden Hour Acacia Bark</h5>
+                    <p class="text-xs text-[#3D4D2E] mt-1">“The ridges on this old tree trunk outside our campus look like miniature mountain ranges.”</p>
+                  </div>
+                  <div class="rounded-2xl p-4 bg-[#CCD5AE]/70 border border-[#546B41]/20">
+                    <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#354627] mb-1.5">
+                      <span>Dry Sage • #CCD5AE</span>
+                      <span>By Mateo R.</span>
+                    </div>
+                    <h5 class="font-display font-bold text-sm text-[#25321B]">Raindrops on Fern Fronds</h5>
+                    <p class="text-xs text-[#3D4D2E] mt-1">“After a sudden afternoon shower, every leaf held tiny mirrors reflecting the grey sky.”</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- INTERACTIVE STUDIO B: CANOPY SKETCHBOOK DRAWING CANVAS            -->
+        <!-- ================================================================= -->
+        <div id="sketchbook-studio-section" class="mt-8 glass-prism-nested p-6 sm:p-8 border border-[#546B41]/25">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-[#546B41]">Activity 04 Live Studio • Interactive Art-Making</span>
+              <h3 class="font-display text-2xl font-bold text-[#25321B]">Canopy Sketchbook: Draw Your Own Nature Artwork</h3>
+              <p class="text-xs sm:text-sm text-[#435434] mt-1">
+                Paint leaves, landscapes, or abstract botanical studies using earthy pigments, watercolor washes, and organic leaf stamps—then pin your sketch to our visitor gallery!
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="undoCanvasStroke()" class="btn-soft px-3.5 py-2 text-xs font-semibold cursor-pointer">↩ Undo</button>
+              <button type="button" onclick="clearBotanicalCanvas()" class="btn-soft px-3.5 py-2 text-xs font-semibold cursor-pointer">Clear Canvas</button>
+              <button type="button" onclick="downloadBotanicalSketch()" class="btn-soft px-3.5 py-2 text-xs font-semibold cursor-pointer">↓ Save PNG</button>
+            </div>
+          </div>
+
+          <!-- Brush & Color Toolbar -->
+          <div class="flex flex-wrap items-center justify-between gap-4 p-3.5 rounded-2xl bg-white/70 border border-[#546B41]/15 mb-4">
+            <!-- Brush Modes -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#546B41] mr-1">Brush:</span>
+              <button type="button" onclick="setBrushMode('ink')" id="brush-ink" class="brush-mode-btn px-3 py-1.5 rounded-xl bg-[#546B41] text-[#FFF8EC] text-xs font-semibold cursor-pointer">Organic Ink</button>
+              <button type="button" onclick="setBrushMode('watercolor')" id="brush-watercolor" class="brush-mode-btn px-3 py-1.5 rounded-xl bg-[#E9EDC9] text-[#25321B] text-xs font-semibold cursor-pointer">Watercolor Wash</button>
+              <button type="button" onclick="setBrushMode('leaf')" id="brush-leaf" class="brush-mode-btn px-3 py-1.5 rounded-xl bg-[#E9EDC9] text-[#25321B] text-xs font-semibold cursor-pointer">🌿 Leaf Stamp</button>
+              <button type="button" onclick="setBrushMode('eraser')" id="brush-eraser" class="brush-mode-btn px-3 py-1.5 rounded-xl bg-[#E9EDC9] text-[#25321B] text-xs font-semibold cursor-pointer">Eraser</button>
+            </div>
+
+            <!-- Earthy Pigment Swatches -->
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#546B41]">Pigment:</span>
+              <button type="button" onclick="setBrushColor('#546B41')" class="pigment-btn w-6 h-6 rounded-full bg-[#546B41] ring-2 ring-offset-2 ring-[#25321B] cursor-pointer" title="Deep Moss"></button>
+              <button type="button" onclick="setBrushColor('#99AD7A')" class="pigment-btn w-6 h-6 rounded-full bg-[#99AD7A] cursor-pointer" title="Herb Leaf"></button>
+              <button type="button" onclick="setBrushColor('#CCD5AE')" class="pigment-btn w-6 h-6 rounded-full bg-[#CCD5AE] border border-black/15 cursor-pointer" title="Dry Sage"></button>
+              <button type="button" onclick="setBrushColor('#D4A373')" class="pigment-btn w-6 h-6 rounded-full bg-[#D4A373] cursor-pointer" title="Light Bronze"></button>
+              <button type="button" onclick="setBrushColor('#8C5A32')" class="pigment-btn w-6 h-6 rounded-full bg-[#8C5A32] cursor-pointer" title="Rich Bark"></button>
+              <button type="button" onclick="setBrushColor('#2B3820')" class="pigment-btn w-6 h-6 rounded-full bg-[#2B3820] cursor-pointer" title="Forest Charcoal"></button>
+            </div>
+
+            <!-- Size & Paper Tone -->
+            <div class="flex items-center gap-3">
+              <label class="flex items-center gap-1.5 text-xs font-semibold text-[#3B4C2D]">
+                <span>Size</span>
+                <input id="brushSizeSlider" type="range" min="2" max="28" value="6" class="w-20 accent-[#546B41] cursor-pointer" />
+              </label>
+              <button type="button" onclick="cyclePaperTone()" class="px-3 py-1.5 rounded-xl bg-[#FAEDCD] border border-[#D4A373]/35 text-xs font-semibold text-[#5E4224] cursor-pointer">
+                Paper: <span id="paperToneLabel">Cornsilk</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Responsive Drawing Canvas Container -->
+          <div class="w-full rounded-2xl overflow-hidden border border-[#546B41]/25 shadow-inner bg-[#FEFAE0]">
+            <canvas id="botanicalCanvas" class="w-full h-[300px] sm:h-[360px] block"></canvas>
+          </div>
+
+          <!-- Pin Sketch to Visitor Showcase -->
+          <div class="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <input id="sketchTitleInput" type="text" maxlength="40" placeholder="Give your nature sketch a title (e.g., Wind Over Rice Terraces)" class="flex-1 px-4 py-2.5 rounded-xl bg-white/85 border border-[#546B41]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#546B41]" />
+            <input id="sketchArtistInput" type="text" maxlength="30" placeholder="Your Name" class="sm:w-48 px-4 py-2.5 rounded-xl bg-white/85 border border-[#546B41]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#546B41]" />
+            <button type="button" onclick="pinSketchToShowcase()" class="btn-verdant px-6 py-2.5 text-sm font-semibold cursor-pointer">
+              Pin to Visitor Sketchbook
+            </button>
+          </div>
+
+          <!-- Pinned Sketches Gallery -->
+          <div id="sketchShowcaseGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 mt-5"></div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- INTERACTIVE DEMO: LIVE DIGITAL REFLECTION WALL (ACTIVITY 01)      -->
+        <!-- ================================================================= -->
+        <div id="live-reflection-wall" class="mt-8 glass-prism-nested p-6 sm:p-8 border border-[#546B41]/20">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-[#546B41]">Activity 01 Live Demo • Roots &amp; Reflections</span>
+              <h3 class="font-display text-2xl font-bold text-[#25321B]">Plant a Digital Reflection Leaf</h3>
+              <p class="text-xs sm:text-sm text-[#435434] mt-1">
+                Leave a short reflection on what nature means to you—watch your note bloom onto our digital gallery wall.
+              </p>
+            </div>
+          </div>
+
+          <form onsubmit="addReflectionLeaf(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-6">
+            <input id="visitorNameInput" type="text" required maxlength="36" placeholder="Your Name (e.g., Camille R.)" class="sm:col-span-3 px-4 py-3 rounded-xl bg-white/85 border border-[#546B41]/20 text-sm text-[#25321B] placeholder:text-[#6B7B5D] focus:outline-none focus:ring-2 focus:ring-[#546B41]" />
+            <select id="leafToneSelect" aria-label="Choose Leaf Swatch" class="sm:col-span-3 px-4 py-3 rounded-xl bg-white/85 border border-[#546B41]/20 text-sm text-[#25321B] focus:outline-none focus:ring-2 focus:ring-[#546B41]">
+              <option value="bg-[#CCD5AE]/70 border-[#546B41]/25">Dry Sage Leaf</option>
+              <option value="bg-[#FAEDCD]/85 border-[#D4A373]/35">Papaya Whip Leaf</option>
+              <option value="bg-[#E9EDC9]/85 border-[#99AD7A]/35">Soft Beige Leaf</option>
+              <option value="bg-[#FEFAE0]/90 border-[#D4A373]/30">Cornsilk Petal</option>
+            </select>
+            <input id="visitorNoteInput" type="text" required maxlength="160" placeholder="Write a memory, reflection, or response to the artworks..." class="sm:col-span-4 px-4 py-3 rounded-xl bg-white/85 border border-[#546B41]/20 text-sm text-[#25321B] placeholder:text-[#6B7B5D] focus:outline-none focus:ring-2 focus:ring-[#546B41]" />
+            <button type="submit" class="sm:col-span-2 btn-verdant px-5 py-3 text-sm font-semibold cursor-pointer">
+              Plant Leaf
+            </button>
+          </form>
+
+          <!-- Reflection Leaves Wall -->
+          <div id="reflectionWallGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="rounded-2xl p-4 bg-[#CCD5AE]/65 border border-[#546B41]/20 shadow-sm">
+              <div class="flex items-center justify-between text-xs font-bold text-[#3B4C2D] mb-1.5">
+                <span>Camille R.</span>
+                <span class="px-2 py-0.5 rounded-full bg-white/60 text-[10px]">Sage Leaf</span>
+              </div>
+              <p class="text-sm text-[#27341D] leading-relaxed">“Rain on damp soil after an exam week always feels like the earth pressing reset for us.”</p>
+            </div>
+
+            <div class="rounded-2xl p-4 bg-[#FAEDCD]/85 border border-[#D4A373]/30 shadow-sm">
+              <div class="flex items-center justify-between text-xs font-bold text-[#5E4224] mb-1.5">
+                <span>Marco D.</span>
+                <span class="px-2 py-0.5 rounded-full bg-white/60 text-[10px]">Papaya Whip</span>
+              </div>
+              <p class="text-sm text-[#3B2A16] leading-relaxed">“Seeing how five different artists paint trees makes me notice every old acacia on my commute home.”</p>
+            </div>
+
+            <div class="rounded-2xl p-4 bg-[#E9EDC9]/85 border border-[#99AD7A]/35 shadow-sm">
+              <div class="flex items-center justify-between text-xs font-bold text-[#3B4C2D] mb-1.5">
+                <span>Curatorial Team</span>
+                <span class="px-2 py-0.5 rounded-full bg-white/60 text-[10px]">Moss Sprout</span>
+              </div>
+              <p class="text-sm text-[#27341D] leading-relaxed">“Welcome to VERDANT PULSE! Add your own reflection above to grow our digital botanical archive.”</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CURATORIAL COLLECTIVE (4 GROUP MEMBERS WITH CREATIVE FORMAL TITLES) -->
+    <!-- =================================================================== -->
+    <section id="team-section" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 reveal-on-scroll">
+      <div class="glass-prism p-6 sm:p-10 md:p-12">
+        <div class="max-w-2xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-[#FAEDCD] border border-[#D4A373]/30 text-xs font-bold uppercase tracking-widest text-[#684927] mb-2">
+            The Curatorial &amp; Digital Collective
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#25321B]">
+            Behind VERDANT PULSE
+          </h2>
+          <p class="text-sm sm:text-base text-[#435434] mt-2">
+            An interdisciplinary student collective bridging art historical research, curatorial storytelling, spatial interface design, and interactive web engineering.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
+          <!-- Member 1: Elisha Tulagan -->
+          <div class="glass-prism-nested p-6 flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-[#546B41] text-[#FFF8EC] font-display font-bold text-lg flex items-center justify-center mb-4 shadow-md">
+                ET
+              </div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#546B41] mb-1">
+                Lead Curatorial Researcher &amp; Archival Strategist
+              </span>
+              <h3 class="font-display text-xl font-bold text-[#25321B]">Elisha Tulagan</h3>
+              <p class="text-xs sm:text-sm text-[#3B4C2D] mt-3 leading-relaxed">
+                Spearheads artwork provenance research, historical contextualization, and primary source verification across all five featured artists and six curated works.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-[#546B41]/12 flex items-center gap-2 text-xs font-semibold text-[#546B41]">
+              <span class="w-2 h-2 rounded-full bg-[#546B41]"></span>
+              <span>Research &amp; Provenance</span>
+            </div>
+          </div>
+
+          <!-- Member 2: Maya Bernardino -->
+          <div class="glass-prism-nested p-6 flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-[#99AD7A] text-[#1E2915] font-display font-bold text-lg flex items-center justify-center mb-4 shadow-md">
+                MB
+              </div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#4C6139] mb-1">
+                Cultural Context Researcher &amp; Narrative Analyst
+              </span>
+              <h3 class="font-display text-xl font-bold text-[#25321B]">Maya Bernardino</h3>
+              <p class="text-xs sm:text-sm text-[#3B4C2D] mt-3 leading-relaxed">
+                Shapes the thematic synthesis, comparative visual analysis, and educational public engagement frameworks connecting nature to human memory and ecological refuge.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-[#546B41]/12 flex items-center gap-2 text-xs font-semibold text-[#4C6139]">
+              <span class="w-2 h-2 rounded-full bg-[#99AD7A]"></span>
+              <span>Curatorial Narrative</span>
+            </div>
+          </div>
+
+          <!-- Member 3: Alyeska Ebreo -->
+          <div class="glass-prism-nested p-6 flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-[#2E3C22] text-[#FEFAE0] font-display font-bold text-lg flex items-center justify-center mb-4 shadow-md">
+                AE
+              </div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#546B41] mb-1">
+                Lead Creative Technologist &amp; Interactive Web Architect
+              </span>
+              <h3 class="font-display text-xl font-bold text-[#25321B]">Alyeska Ebreo</h3>
+              <p class="text-xs sm:text-sm text-[#3B4C2D] mt-3 leading-relaxed">
+                Engineers the full-stack interactive exhibition platform, audio-visual playback systems, digital zine &amp; canvas tools, and responsive wayfinding architecture.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-[#546B41]/12 flex items-center gap-2 text-xs font-semibold text-[#2E3C22]">
+              <span class="w-2 h-2 rounded-full bg-[#2E3C22]"></span>
+              <span>Code &amp; Web Engineering</span>
+            </div>
+          </div>
+
+          <!-- Member 4: Hermes Quetulio -->
+          <div class="glass-prism-nested p-6 flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-[#D4A373] text-[#281C0E] font-display font-bold text-lg flex items-center justify-center mb-4 shadow-md">
+                HQ
+              </div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#7A542E] mb-1">
+                Visual Experience Director &amp; Spatial UI Designer
+              </span>
+              <h3 class="font-display text-xl font-bold text-[#25321B]">Hermes Quetulio</h3>
+              <p class="text-xs sm:text-sm text-[#3B4C2D] mt-3 leading-relaxed">
+                Directs the botanical OKLCH color system, glassmorphic superellipse aesthetic, typographic hierarchy, and cohesive gallery atmosphere across every viewport.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-[#546B41]/12 flex items-center gap-2 text-xs font-semibold text-[#7A542E]">
+              <span class="w-2 h-2 rounded-full bg-[#D4A373]"></span>
+              <span>Visual &amp; Spatial Design</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SOURCES & CITATIONS ARCHIVE (DEDICATED SPOT FOR EACH ARTWORK)       -->
+    <!-- =================================================================== -->
+    <section id="citations-section" class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-16 reveal-on-scroll">
+      <div class="glass-prism p-6 sm:p-10 md:p-12">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#546B41]/15 pb-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-[#CCD5AE]/65 text-xs font-bold uppercase tracking-widest text-[#354627] mb-2">
+              Academic Integrity &amp; Provenance • APA 7th Edition
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#25321B]">
+              Sources &amp; Citations Repository (APA 7th Ed.)
+            </h2>
+            <p class="text-sm text-[#435434] mt-1">
+              Formatted in strict <strong>APA 7th Edition</strong> style for all seven curated artworks across Phil Lambert, Ryard Josh Adorabl, Andy Goldsworthy, Richard Long, and Kirsten Kurtz.
+            </p>
+          </div>
+          <button onclick="copyAllCitations()" class="btn-soft px-4 py-2.5 text-xs font-semibold shrink-0 cursor-pointer">
+            Copy APA 7th Citations
+          </button>
+        </div>
+
+        <div id="citationsList" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+          <!-- Populated cleanly via JS to mirror the 6 artworks -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 pb-10 text-center text-xs text-[#4B5D3B]">
+      <div class="glass-prism !rounded-2xl px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span class="font-display font-bold text-sm text-[#25321B]">VERDANT PULSE • Digital Art Programming Proposal</span>
+        <span>Elisha Tulagan • Maya Bernardino • Alyeska Ebreo • Hermes Quetulio</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: FULL CURATORIAL ARTWORK DETAIL VIEWER                        -->
+  <!-- ===================================================================== -->
+  <div id="artworkModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-[#1C2614]/55 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modalArtTitle">
+    <div class="glass-prism bg-[#FFF8EC]/95 max-w-3xl w-full max-h-[90dvh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl">
+      <button onclick="closeArtworkModal()" aria-label="Close Artwork Details" class="sticky top-0 float-right w-10 h-10 rounded-2xl bg-[#E9EDC9] hover:bg-[#CCD5AE] text-[#25321B] flex items-center justify-center font-bold cursor-pointer transition-colors">
+        ✕
+      </button>
+
+      <div id="modalContentArea" class="clear-both pt-2">
+        <!-- Injected dynamically when an artwork card is opened -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: THROUGH THE CANOPY — FULL AUDIO SCRIPT & NOTES               -->
+  <!-- ===================================================================== -->
+  <div id="audioScriptModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-[#1C2614]/55 backdrop-blur-md" role="dialog" aria-modal="true">
+    <div class="glass-prism bg-[#FFF8EC]/95 max-w-xl w-full p-6 sm:p-8 relative shadow-2xl">
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <span class="px-3 py-1 rounded-full bg-[#99AD7A]/35 text-xs font-bold uppercase tracking-wider text-[#2E3C22]">
+          Activity 02 • Full Audio Guide Script
+        </span>
+        <button onclick="closeAudioPreviewModal()" class="w-9 h-9 rounded-xl bg-[#E9EDC9] hover:bg-[#CCD5AE] text-[#25321B] font-bold cursor-pointer">✕</button>
+      </div>
+      <h3 class="font-display text-2xl font-bold text-[#25321B] mb-2">“Through the Canopy” Curatorial Script</h3>
+      <p class="text-xs text-[#546B41] font-semibold mb-4">Narrated by Elisha Tulagan &amp; Maya Bernardino • Interactive Soundscape by Alyeska Ebreo</p>
+      <div class="glass-prism-nested p-5 space-y-3 text-sm text-[#354627] leading-relaxed">
+        <p><strong>Chapter I — Nature as Mirror:</strong> “Welcome to <em>VERDANT PULSE</em>. Notice how our opening gallery pairs two companion works by Artist 01. Rather than painting nature from a distance, the artist uses shifting light, organic contours, and earthy pigments to mirror human solitude and renewal.”</p>
+        <p><strong>Chapter II — Nature as Memory:</strong> “As we move across Artists 02 and 03, pay attention to texture and horizon. Every leaf, branch, and terrain carries ecological and cultural memory—reminding us that landscapes outlive us yet hold our stories.”</p>
+        <p><strong>Chapter III — Nature as Refuge:</strong> “Finally, Artists 04 and 05 invite us into stillness. In an overstimulated digital world, these works serve as a visual sanctuary—asking how we can protect the living environments that shelter us.”</p>
+      </div>
+      <div class="mt-5 flex justify-end gap-3">
+        <button onclick="toggleCanopyAudio(); closeAudioPreviewModal();" class="btn-verdant px-5 py-2.5 text-xs font-semibold cursor-pointer">
+          Play Audio Tour Now
+        </button>
+        <button onclick="closeAudioPreviewModal()" class="btn-soft px-5 py-2.5 text-xs font-semibold cursor-pointer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT CONTROLLER                                                 -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 0. BESPOKE CURATORIAL VISUAL PREVIEWS (SVG DATA URIs FOR EACH WORK)
+    // -----------------------------------------------------------------------
+    function makeArtSvgDataUri(svgInner) {
+      const fullSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">${svgInner}</svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(fullSvg);
+    }
+
+    const lambertWorldSoilSvg = makeArtSvgDataUri(`
+      <defs>
+        <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#E6D7C3"/>
+          <stop offset="65%" stop-color="#C8AF8F"/>
+          <stop offset="100%" stop-color="#9A7856"/>
+        </linearGradient>
+        <linearGradient id="hill1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#7B5638"/>
+          <stop offset="55%" stop-color="#583B24"/>
+          <stop offset="100%" stop-color="#3B2616"/>
+        </linearGradient>
+      </defs>
+      <rect width="600" height="450" fill="url(#sky1)"/>
+      <ellipse cx="170" cy="95" rx="135" ry="38" fill="#F5EBDD" opacity="0.55"/>
+      <ellipse cx="430" cy="120" rx="150" ry="44" fill="#B69574" opacity="0.45"/>
+      <path d="M0 300 Q190 230 390 275 T600 250 L600 450 L0 450 Z" fill="url(#hill1)"/>
+      <path d="M0 355 Q260 315 600 365 L600 450 L0 450 Z" fill="#462D1B" opacity="0.85"/>
+      <!-- Monumental Tree on Hillside -->
+      <path d="M292 315 C290 265, 286 230, 296 195 C304 230, 306 265, 308 315 Z" fill="#2D1B0E"/>
+      <path d="M294 230 L255 195 M300 215 L342 182 M296 200 L275 162" stroke="#2D1B0E" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="298" cy="165" r="68" fill="#5A3E28" opacity="0.92"/>
+      <circle cx="250" cy="182" r="48" fill="#6E4D32" opacity="0.88"/>
+      <circle cx="345" cy="180" r="52" fill="#472F1D" opacity="0.9"/>
+      <circle cx="295" cy="130" r="46" fill="#7D593B" opacity="0.82"/>
+      <text x="24" y="425" font-family="Georgia, serif" font-size="14" fill="#F5EBDD" opacity="0.85">Soil &amp; Water Pigment Study • Phil Lambert (2026)</text>
+    `);
+
+    const lambertTurfSvg = makeArtSvgDataUri(`
+      <rect width="600" height="450" fill="#6D4F35"/>
+      <rect x="30" y="25" width="540" height="400" fill="#583E28" stroke="#D8C3A5" stroke-width="2"/>
+      <!-- Scientific Grid Lines -->
+      <g stroke="#E9DEC9" stroke-width="1.2" opacity="0.55">
+        <line x1="138" y1="25" x2="138" y2="425"/><line x1="246" y1="25" x2="246" y2="425"/>
+        <line x1="354" y1="25" x2="354" y2="425"/><line x1="462" y1="25" x2="462" y2="425"/>
+        <line x1="30" y1="105" x2="570" y2="105"/><line x1="30" y1="185" x2="570" y2="185"/>
+        <line x1="30" y1="265" x2="570" y2="265"/><line x1="30" y1="345" x2="570" y2="345"/>
+      </g>
+      <!-- Botanical Grass & Weed Blades in Soil & Oil -->
+      <g stroke="#C7B08B" stroke-width="3" fill="none" stroke-linecap="round">
+        <path d="M90 390 Q105 280 75 190"/><path d="M110 400 Q145 290 165 210"/>
+        <path d="M210 410 Q195 270 235 140"/><path d="M265 395 Q295 260 275 120"/>
+        <path d="M330 405 Q310 300 365 180"/><path d="M415 390 Q445 265 405 150"/>
+        <path d="M495 405 Q475 295 525 195"/><path d="M180 385 Q225 320 255 270"/>
+      </g>
+      <g stroke="#3A2718" stroke-width="2.5" fill="none" opacity="0.8">
+        <path d="M140 410 Q120 310 155 230"/><path d="M300 415 Q340 290 315 160"/>
+        <path d="M450 410 Q420 280 470 175"/>
+      </g>
+      <text x="45" y="408" font-family="Georgia, serif" font-size="13" fill="#EFE4D2">Gridded Turf &amp; Soil Study • May 2020</text>
+    `);
+
+    const adorablPasaninSvg = makeArtSvgDataUri(`
+      <defs>
+        <linearGradient id="mudBg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#8F7356"/>
+          <stop offset="100%" stop-color="#3E2B1C"/>
+        </linearGradient>
+      </defs>
+      <rect width="600" height="450" fill="url(#mudBg)"/>
+      <!-- Heavy Slab / Burden -->
+      <polygon points="95,180 505,155 520,210 85,235" fill="#4D3725" stroke="#26190F" stroke-width="3"/>
+      <!-- Crocodile-Headed Political Figure Above -->
+      <path d="M235 168 L265 110 L355 118 L385 132 L335 148 L375 156 L315 170 Z" fill="#2E3B23" stroke="#1B2414" stroke-width="2.5"/>
+      <circle cx="290" cy="126" r="5" fill="#E5C07B"/>
+      <!-- Chained Philippine Eagle Motif -->
+      <path d="M135 140 Q175 95 215 135 Q185 148 165 165 Z" fill="#C9B293" opacity="0.85"/>
+      <path d="M150 155 Q175 195 190 225" stroke="#1E1610" stroke-width="4" stroke-dasharray="6,4" fill="none"/>
+      <!-- Silhouettes of Citizens Carrying the Burden -->
+      <g fill="#23170E">
+        <circle cx="155" cy="265" r="18"/><path d="M130 390 L142 290 L175 290 L185 390 Z"/>
+        <circle cx="295" cy="260" r="19"/><path d="M268 390 L280 285 L315 285 L328 390 Z"/>
+        <circle cx="435" cy="268" r="18"/><path d="M410 390 L422 292 L455 292 L465 390 Z"/>
+      </g>
+      <text x="24" y="428" font-family="Georgia, serif" font-size="14" fill="#EFE2CE">Soil, Mud &amp; Rocks on Canvas • Ryard Josh Adorabl (2025)</text>
+    `);
+
+    const adorablLupangSvg = makeArtSvgDataUri(`
+      <rect width="600" height="450" fill="#4B3624"/>
+      <!-- Philippine Flag Geometric Division in Earth & Muted Ochre -->
+      <polygon points="0,0 250,225 0,450" fill="#D9C7A7" opacity="0.88"/>
+      <polygon points="0,0 600,0 600,225 250,225" fill="#3B4954" opacity="0.72"/>
+      <polygon points="250,225 600,225 600,450 0,450" fill="#6E3528" opacity="0.78"/>
+      <!-- Sun & Three Stars -->
+      <circle cx="95" cy="225" r="32" fill="#D4A373"/>
+      <circle cx="32" cy="52" r="9" fill="#D4A373"/><circle cx="32" cy="398" r="9" fill="#D4A373"/><circle cx="205" cy="225" r="9" fill="#D4A373"/>
+      <!-- Crucified Figure Silhouette & Earth Symbols -->
+      <line x1="365" y1="65" x2="365" y2="375" stroke="#261A10" stroke-width="14" stroke-linecap="round"/>
+      <line x1="255" y1="155" x2="475" y2="155" stroke="#261A10" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="365" cy="122" r="20" fill="#2E1E12"/>
+      <!-- Rice Stalk & Coin Symbolic Motifs -->
+      <path d="M475 340 Q495 285 520 255" stroke="#DFC38C" stroke-width="3" fill="none"/>
+      <circle cx="465" cy="355" r="18" fill="#C49A5B" stroke="#5A3F1C" stroke-width="2"/>
+      <text x="24" y="430" font-family="Georgia, serif" font-size="14" fill="#F4E8D6">Soil &amp; Mixed Media • Ryard Josh Adorabl (2026)</text>
+    `);
+
+    // -----------------------------------------------------------------------
+    // 1. CURATED DATA STRUCTURE: 5 ARTISTS, 7 ARTWORKS (2 Dual + 3 Solo)
+    // -----------------------------------------------------------------------
+    const artworksData = [
+      {
+        id: 'art-1a',
+        slotLabel: 'Artist 01 (1 of 2) • Phil Lambert',
+        category: 'featured-duo',
+        title: "World's Largest Soil Painting",
+        artist: 'Phil Lambert',
+        year: '2026',
+        medium: 'Soil and water on canvas',
+        dimensions: 'Over 65 square meters (approximately 700 sq. ft)',
+        swatch: '#546B41',
+        imageUrl: 'https://c.files.bbci.co.uk/f1c4/live/68c42d50-d9d3-11f1-9e5a-c30c5e3d8c85.jpg',
+        fallbackSvg: lambertWorldSoilSvg,
+        description: 'A monumental landscape painting depicting a large tree on a hillside beneath sweeping, cloudy skies, rendered entirely in natural shades of brown, ochre, and earth tones. Created by British artist Phil Lambert at University College London (UCL) in collaboration with climate and soil scientists, the piece set a world record for the largest soil painting.',
+        significance: 'Turns ordinary soil into a dramatic landscape to raise awareness about why healthy soil is critical for climate regulation and environmental resilience. By painting nature using actual earth, it urges viewers to value and protect the ground beneath their feet.',
+        themeConnection: 'Highlights the artistic potential of soil as a medium, using natural earth tones to add tactile texture while directly connecting materiality to real-world soil conservation and ecological refuge.',
+        citation: 'BBC News. (2026, November 11). Artist creates world’s biggest soil painting. https://www.bbc.com/news/articles/cm3wvvp5d1qzo'
+      },
+      {
+        id: 'art-1b',
+        slotLabel: 'Artist 01 (2 of 2) • Phil Lambert',
+        category: 'featured-duo',
+        title: 'May 2020 Turf Study (May Turf Study)',
+        artist: 'Phil Lambert',
+        year: '2020',
+        medium: 'Soil and oil on paper',
+        dimensions: '17.7 × 21.7 × 0.1 in. (approx. 45 × 55 cm)',
+        swatch: '#99AD7A',
+        imageUrl: 'https://www.groundworkgallery.com/wp-content/uploads/2025/09/rdMay-Turf-Study-2020-Framed-2025-Soil-in-linseed-oil-on-paper-res-6d15a3c6f2c99d9d51cb20110d2b3f64-2048x1494.jpg',
+        fallbackSvg: lambertTurfSvg,
+        description: 'A close-up study of a gridded patch of wild grass, weeds, and soil, painted in brown earth tones using real soil mixed with linseed oil. Created by British artist Phil Lambert in May 2020 to examine a small section of ground in intimate detail.',
+        significance: 'By combining a scientific-style measurement grid with real soil pigment, the painting invites viewers to notice overlooked plant life and micro-biodiversity right beneath their feet—elevating ordinary mud and weeds into contemplative fine art.',
+        themeConnection: 'Pairs intimately with Lambert’s monumental canvas: moving from sweeping landscape expanse to close-up botanical observation, demonstrating how soil holds ecological memory at every scale.',
+        citation: 'Lambert, P. (2019). Rewilding turf studies 2019 [Artwork series including May 2020 Turf Study]. Phil Lambert. https://www.phillambert.co.uk/rewilding-turf-studies-2019.html'
+      },
+      {
+        id: 'art-2a',
+        slotLabel: 'Artist 02 (1 of 2) • Ryard Josh Adorabl',
+        category: 'featured-duo',
+        title: 'Pasanin ng Bayan (Burden of the Nation)',
+        artist: 'Ryard Josh Adorabl',
+        year: '2025',
+        medium: 'Soil, mud, and rocks on canvas',
+        dimensions: 'Not publicly verified',
+        swatch: '#D4A373',
+        imageUrl: 'https://i.imgur.com/h1XJbY9.jpg',
+        fallbackSvg: adorablPasaninSvg,
+        description: 'A Filipino protest artwork portraying the struggles of ordinary citizens under corruption and unjust leadership. Featuring a crocodile-headed political figure, a chained Philippine eagle, and citizens carrying a heavy burden, the work is crafted from soil, mud, and rocks gathered directly from construction and flood-control project sites.',
+        significance: 'The crocodile symbolizes corrupt politicians, the chained Philippine eagle represents a nation hindered from achieving genuine freedom, and the burdened figures embody ordinary Filipinos bearing the cost of failed public infrastructure.',
+        themeConnection: 'Demonstrates how soil and rocks from real-world sites transform nature’s raw material into civic testimony—showing that environmental and social justice are deeply intertwined.',
+        citation: 'Artsology. (2025, October 12). Pasanin ng Bayan: A timely Filipino artwork symbolizing ghost project corruption in the Philippines. https://artsology.com/blog/2025/10/pasanin-ng-bayan-artwork/'
+      },
+      {
+        id: 'art-2b',
+        slotLabel: 'Artist 02 (2 of 2) • Ryard Josh Adorabl',
+        category: 'featured-duo',
+        title: 'Lupang Hinirang, Alipin sa Sariling Bayan',
+        artist: 'Ryard Josh Adorabl',
+        year: '2026',
+        medium: 'Soil and mixed media on canvas',
+        dimensions: '4 × 6 ft',
+        swatch: '#8C5A32',
+        imageUrl: 'https://i.imgur.com/jhObLck.jpg',
+        fallbackSvg: adorablLupangSvg,
+        description: 'Depicts an Indigenous Aeta figure crucified beneath the geometric lines, sun, and stars of the Philippine flag. Integrated into the composition are specific symbolic elements: a peso coin, a rice stalk, an Indigenous headdress, an eagle skull, traditional tattoos, and a carabao skull beneath the figure’s feet.',
+        significance: 'Questions the true meaning of national independence by illustrating how Indigenous peoples and ancestral lands are sacrificed in the name of profit, honoring threatened Indigenous heritage while confronting neglected human needs.',
+        themeConnection: 'Completes Adorabl’s two-part soil series by grounding land rights, ancestral memory, and sovereignty in literal earth pigment—reinforcing our curatorial theme of Nature as Memory and Refuge.',
+        citation: 'Adorabl, R. J. [@ryardjosh_24]. (2026). Lupang Hinirang, Alipin sa Sariling Bayan [Photo post]. TikTok. https://www.tiktok.com/@ryardjosh_24/photo/7709840969012694290'
+      },
+      {
+        id: 'art-3',
+        slotLabel: 'Artist 03 • Work 05 of 07',
+        category: 'solo-series',
+        title: 'Roof',
+        artist: 'Andy Goldsworthy',
+        year: '2004–2005',
+        medium: 'Buckingham Virginia slate (natural stone)',
+        dimensions: 'Approximately 22.56 × 46.14 × 13.10 meters overall',
+        swatch: '#7B8478',
+        imageUrl: 'https://api.nga.gov/iiif/7f2ec7cc-778f-431d-b0b5-4c5e93ea55f6/full/!800,800/0/default.jpg',
+        fallbackSvg: lambertWorldSoilSvg,
+        description: 'Roof is a large-scale architectural sculpture consisting of nine hollow, interconnected domes made from carefully stacked slate stones. Goldsworthy created the permanent installation at the National Gallery of Art in Washington, D.C., exploring the relationship between natural materials, architecture, and the surrounding environment.',
+        significance: 'Demonstrates how ordinary natural materials can be transformed into complex, self-supporting architectural structures. The domes suggest shelter and protection while grounding the viewer in geological time, challenging the notion that fine art requires conventional paint and canvas.',
+        themeConnection: 'Embodies “Nature as Refuge” and structural transformation—showing that raw stone possesses inherent tactile beauty, organic geometry, and protective presence when shaped in harmony with nature.',
+        citation: 'Goldsworthy, A. (2004–2005). Roof [Buckingham Virginia slate sculpture]. National Gallery of Art, Washington, D.C. https://www.nga.gov/artworks/133724-roof'
+      },
+      {
+        id: 'art-4',
+        slotLabel: 'Artist 04 • Work 06 of 07',
+        category: 'solo-series',
+        title: 'Spring Circle',
+        artist: 'Richard Long',
+        year: '1992',
+        medium: 'Delabole slate',
+        dimensions: '300 cm in diameter',
+        swatch: '#6E8582',
+        imageUrl: 'https://i.imgur.com/H8Sn9f6.jpg',
+        fallbackSvg: lambertTurfSvg,
+        description: 'Spring Circle is a circular floor sculpture composed of pieces of green-blue Delabole slate arranged directly on the ground. The artwork reflects Long’s meditative walks through the landscapes of North Cornwall, during which he collected local natural stones and arranged them into elemental geometric forms.',
+        significance: 'The circular arrangement symbolizes the enduring connection between human movement and the natural environment. Its crisp geometric boundary contrasts with the raw, irregular textures of the stones, evoking continuity, seasonal cycles, and ecological balance.',
+        themeConnection: 'Demonstrates how natural materials can become sculpture without losing their raw geological identity—reinforcing “Nature as Mirror & Memory” through the physical trace of walking the earth.',
+        citation: 'Long, R. (1992). Spring Circle [Delabole slate sculpture]. British Council Collection. https://collection.britishcouncil.org/document/spring-circle/6495b28e49951dc1fb89849a'
+      },
+      {
+        id: 'art-5',
+        slotLabel: 'Artist 05 • Work 07 of 07',
+        category: 'solo-series',
+        title: 'Three Sisters in Soil',
+        artist: 'Kirsten Kurtz',
+        year: '2017',
+        medium: 'Soil pigments / natural soil',
+        dimensions: 'Not publicly specified in the sources consulted',
+        swatch: '#B68454',
+        imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTreT92FiM1t0KnazGdrCLtNMfYq91lBje-ZAz6hNrxa2M5ajghYw3Sy4&s=10',
+        fallbackSvg: adorablPasaninSvg,
+        description: 'Three Sisters in Soil is a soil-based painting created by Kirsten Kurtz and her team at Cornell University. Submitted to the 2017 Food and Agriculture Organization (FAO) of the United Nations global soil painting competition, the piece won first place in the university category by blending soil science and fine art.',
+        significance: 'Celebrates soil as both a rich artistic palette and a vital life-sustaining natural resource. By transforming regional soils into luminous natural pigments, Kurtz reveals the hidden chromatic diversity beneath our feet and inspires environmental stewardship.',
+        themeConnection: 'Unites science, agriculture, and ecological reverence at the culmination of our exhibition—proving that ordinary earth beneath our feet holds vibrant color, cultural sustenance, and creative potential.',
+        citation: 'Cornell University College of Agriculture and Life Sciences. (2018, January 12). “Three Sisters in Soil” wins global soil painting competition. Horticulture Section News. https://blogs.cornell.edu/hort/2018/01/12/three-sisters-in-soil-wins-global-soil-painting-competition/'
+      }
+    ];
+
+    let activeFilter = 'all';
+
+    // -----------------------------------------------------------------------
+    // 2. RENDER ARTWORK CARDS & CITATIONS
+    // -----------------------------------------------------------------------
+    function renderArtworks() {
+      const grid = document.getElementById('artworkGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      const filtered = artworksData.filter(item =>
+        activeFilter === 'all' ? true : item.category === activeFilter
+      );
+
+      filtered.forEach((art) => {
+        const card = document.createElement('article');
+        card.className = 'glass-prism-nested p-5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl';
+
+        const fallbackAttr = art.fallbackSvg ? `onerror="this.onerror=null;this.src='${art.fallbackSvg}';"` : '';
+        const visualBlock = art.imageUrl
+          ? `<img src="${art.imageUrl}" ${fallbackAttr} referrerpolicy="no-referrer" alt="${art.title}" class="w-full h-full object-cover" />`
+          : `<div class="w-full h-full flex flex-col items-center justify-center p-5 text-center relative overflow-hidden" style="background: linear-gradient(135deg in oklch, ${art.swatch}40, #FFF8EC);">
+               <div class="w-12 h-12 rounded-2xl bg-white/80 border border-[#546B41]/20 flex items-center justify-center mb-2.5 text-[#546B41] shadow-sm">
+                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+               </div>
+               <span class="text-xs font-bold text-[#25321B]">Visual Representation Slot</span>
+               <span class="text-[11px] text-[#4B5D3B] mt-0.5">Artwork to be followed • Or upload preview below</span>
+             </div>`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/80 border border-[#546B41]/15 text-[#3B4C2D]">
+                ${art.slotLabel}
+              </span>
+              <span class="w-3.5 h-3.5 rounded-full border border-black/15 shrink-0" style="background-color: ${art.swatch}" title="Curatorial Swatch"></span>
+            </div>
+
+            <!-- Artwork Image / Placeholder Frame -->
+            <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-dashed border-[#546B41]/30 mb-4 group">
+              ${visualBlock}
+            </div>
+
+            <h3 class="font-display text-xl font-bold text-[#25321B] leading-snug">${art.title}</h3>
+            <p class="text-xs font-semibold text-[#546B41] mt-1">${art.artist}</p>
+
+            <dl class="mt-3 pt-3 border-t border-[#546B41]/12 space-y-1.5 text-xs text-[#3B4C2D]">
+              <div class="flex justify-between gap-2">
+                <dt class="font-semibold text-[#25321B]">Date / Year:</dt>
+                <dd class="text-right">${art.year}</dd>
+              </div>
+              <div class="flex justify-between gap-2">
+                <dt class="font-semibold text-[#25321B]">Medium:</dt>
+                <dd class="text-right truncate max-w-[185px]" title="${art.medium}">${art.medium}</dd>
+              </div>
+              <div class="flex justify-between gap-2">
+                <dt class="font-semibold text-[#25321B]">Dimensions:</dt>
+                <dd class="text-right truncate max-w-[185px]" title="${art.dimensions}">${art.dimensions}</dd>
+              </div>
+            </dl>
+
+            <p class="mt-3 text-xs text-[#37462B] line-clamp-3 leading-relaxed">
+              <strong class="text-[#25321B]">Theme Link:</strong> ${art.themeConnection}
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-[#546B41]/12">
+            <button onclick="openArtworkModal('${art.id}')" class="btn-verdant w-full py-2.5 px-4 text-xs font-semibold cursor-pointer">
+              Inspect Full Curatorial Sheet (All 9 Fields)
+            </button>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    function renderCitations() {
+      const list = document.getElementById('citationsList');
+      if (!list) return;
+      list.innerHTML = artworksData.map((art, index) => `
+        <div class="glass-prism-nested p-4 flex items-start gap-3 min-w-0 max-w-full overflow-hidden">
+          <span class="w-7 h-7 rounded-xl bg-[#546B41]/15 text-[#3B4C2D] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+            0${index + 1}
+          </span>
+          <div class="text-xs text-[#37462B] leading-relaxed flex-1 min-w-0 max-w-full overflow-hidden">
+            <span class="block font-bold text-[#25321B] mb-1 break-words">${art.slotLabel} — ${art.title}</span>
+            <p class="text-[12px] text-[#354627] bg-white/75 px-3.5 py-2.5 rounded-lg border border-[#546B41]/12 break-all sm:break-words [overflow-wrap:anywhere]">
+              ${art.citation}
+            </p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterArtworks(category) {
+      activeFilter = category;
+      ['all', 'featured-duo', 'solo-series'].forEach(key => {
+        const btn = document.getElementById(`filter-${key}`);
+        if (!btn) return;
+        btn.className = key === category
+          ? 'btn-verdant px-4 py-2 text-xs font-semibold cursor-pointer'
+          : 'btn-soft px-4 py-2 text-xs font-semibold cursor-pointer';
+      });
+      renderArtworks();
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. INTERACTIVE IMAGE PREVIEWS (LOGO SLOT + ARTWORK SLOTS)
+    // -----------------------------------------------------------------------
+    function handleLogoUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const imgTag = `<img src="${e.target.result}" alt="Exhibition Group Logo" class="w-full h-full object-cover" />`;
+        const heroBox = document.getElementById('heroLogoPreview');
+        const navBox = document.getElementById('navLogoPreview');
+        if (heroBox) heroBox.innerHTML = imgTag;
+        if (navBox) navBox.innerHTML = imgTag;
+        showToast('Group logo preview updated in top-left corner!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleArtworkImageUpload(event, artId) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const target = artworksData.find(a => a.id === artId);
+        if (target) {
+          target.imageUrl = e.target.result;
+          renderArtworks();
+          showToast(`Preview image added to ${target.slotLabel}`);
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. MODALS & NAVIGATION HELPERS
+    // -----------------------------------------------------------------------
+    function enterExhibition(targetId = 'overview-section') {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function openArtworkModal(artId) {
+      const art = artworksData.find(a => a.id === artId);
+      if (!art) return;
+
+      const modal = document.getElementById('artworkModal');
+      const content = document.getElementById('modalContentArea');
+
+      const modalFallbackAttr = art.fallbackSvg ? `onerror="this.onerror=null;this.src='${art.fallbackSvg}';"` : '';
+      const visualHtml = art.imageUrl
+        ? `<img src="${art.imageUrl}" ${modalFallbackAttr} referrerpolicy="no-referrer" alt="${art.title}" class="w-full max-h-80 object-contain rounded-2xl bg-white/70 border border-[#546B41]/15" />`
+        : `<div class="w-full h-48 rounded-2xl border border-dashed border-[#546B41]/35 flex flex-col items-center justify-center p-6 text-center" style="background: linear-gradient(135deg in oklch, ${art.swatch}35, #FEFAE0);">
+             <span class="font-display font-bold text-base text-[#25321B]">Artwork Image Slot</span>
+             <span class="text-xs text-[#4B5D3B] mt-1">All 9 curatorial proposal fields are structured below.</span>
+           </div>`;
+
+      content.innerHTML = `
+        <span class="inline-block px-3 py-1 rounded-full bg-[#CCD5AE]/70 text-xs font-bold uppercase tracking-wider text-[#2E3C22] mb-2">
+          ${art.slotLabel}
+        </span>
+        <h3 id="modalArtTitle" class="font-display text-2xl sm:text-3xl font-bold text-[#25321B]">${art.title}</h3>
+        <p class="text-sm font-semibold text-[#546B41] mt-1 mb-4">${art.artist}</p>
+
+        ${visualHtml}
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-5">
+          <div class="glass-prism-nested p-3.5">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-[#546B41]">Date / Year</span>
+            <span class="text-xs font-semibold text-[#25321B]">${art.year}</span>
+          </div>
+          <div class="glass-prism-nested p-3.5">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-[#546B41]">Medium / Material</span>
+            <span class="text-xs font-semibold text-[#25321B]">${art.medium}</span>
+          </div>
+          <div class="glass-prism-nested p-3.5">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-[#546B41]">Dimensions</span>
+            <span class="text-xs font-semibold text-[#25321B]">${art.dimensions}</span>
+          </div>
+        </div>
+
+        <div class="space-y-4 text-sm text-[#354627] leading-relaxed">
+          <div class="glass-prism-nested p-4">
+            <h4 class="font-display font-bold text-base text-[#25321B] mb-1">Brief Description &amp; Background</h4>
+            <p>${art.description}</p>
+          </div>
+          <div class="glass-prism-nested p-4">
+            <h4 class="font-display font-bold text-base text-[#25321B] mb-1">Interpretation &amp; Significance</h4>
+            <p>${art.significance}</p>
+          </div>
+          <div class="glass-prism-nested p-4 bg-[#E9EDC9]/65">
+            <h4 class="font-display font-bold text-base text-[#25321B] mb-1">Relation to Overall Theme &amp; Curatorial Narrative</h4>
+            <p>${art.themeConnection}</p>
+          </div>
+          <div class="glass-prism-nested p-4">
+            <h4 class="font-display font-bold text-xs uppercase tracking-wider text-[#546B41] mb-1">Source &amp; Citation Entry</h4>
+            <p class="font-mono text-xs text-[#435434]">${art.citation}</p>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeArtworkModal() {
+      const modal = document.getElementById('artworkModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openAudioPreviewModal() {
+      const modal = document.getElementById('audioScriptModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAudioPreviewModal() {
+      const modal = document.getElementById('audioScriptModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. ACTIVITY 02: INTERACTIVE AUDIO WALKTHROUGH (TONE.JS + SPEECH SYNTH)
+    // -----------------------------------------------------------------------
+    const canopyChapters = [
+      {
+        title: 'Chapter I: Nature as Mirror',
+        notes: ['C4', 'E4', 'G4', 'B4', 'D5'],
+        narration: '“Welcome to Through the Canopy. Close your eyes for a moment as wind moves through dry sage and moss—notice how Artist 01’s twin studies mirror quiet introspection and sudden sunlight.”'
+      },
+      {
+        title: 'Chapter II: Nature as Memory',
+        notes: ['A3', 'C4', 'E4', 'G4', 'B4'],
+        narration: '“In Chapter Two, listen to the deeper resonance of earth and bark. Artists 02 and 03 treat landscapes as living archives that carry our cultural heritage and personal memories.”'
+      },
+      {
+        title: 'Chapter III: Nature as Refuge',
+        notes: ['F3', 'A3', 'C4', 'E4', 'G4'],
+        narration: '“In our closing gallery, Artists 04 and 05 gather light into sanctuary. Breathe slowly and imagine this digital space as a quiet refuge from the noise of everyday screens.”'
+      }
+    ];
+
+    let currentCanopyChapter = 0;
+    let isCanopyPlaying = false;
+    let canopySynth = null;
+    let canopyNoise = null;
+    let canopyLoop = null;
+
+    function selectCanopyChapter(idx) {
+      currentCanopyChapter = idx;
+      const chap = canopyChapters[idx];
+      document.getElementById('canopyTrackTitle').textContent = chap.title;
+      document.getElementById('canopyNarrationText').textContent = chap.narration;
+
+      [0, 1, 2].forEach(i => {
+        const btn = document.getElementById(`chapBtn${i}`);
+        if (!btn) return;
+        btn.className = i === idx
+          ? 'px-2 py-1.5 rounded-xl text-[11px] font-semibold bg-[#546B41] text-[#FFF8EC] transition-colors cursor-pointer'
+          : 'px-2 py-1.5 rounded-xl text-[11px] font-semibold bg-[#E9EDC9] text-[#354627] hover:bg-[#CCD5AE] transition-colors cursor-pointer';
+      });
+
+      if (isCanopyPlaying) {
+        speakCuratorNarration(chap.narration);
+      }
+    }
+
+    function speakCuratorNarration(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const voiceEnabled = document.getElementById('canopyVoiceToggle')?.checked;
+      if (!voiceEnabled) return;
+
+      const cleanText = text.replace(/[“”]/g, '');
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.rate = 0.94;
+      utterance.pitch = 1.02;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    async function toggleCanopyAudio() {
+      const playIcon = document.getElementById('canopyPlayIcon');
+      const pauseIcon = document.getElementById('canopyPauseIcon');
+      const eq = document.getElementById('canopyEq');
+
+      if (!isCanopyPlaying) {
+        try {
+          if (typeof Tone !== 'undefined') {
+            await Tone.start();
+            if (!canopySynth) {
+              const reverb = new Tone.Reverb({ decay: 4.5, wet: 0.55 }).toDestination();
+              canopySynth = new Tone.PolySynth(Tone.Synth, {
+                oscillator: { type: 'sine' },
+                envelope: { attack: 1.2, decay: 1.5, sustain: 0.4, release: 3.0 }
+              }).connect(reverb);
+              canopySynth.volume.value = -16;
+
+              const filter = new Tone.Filter(420, 'lowpass').connect(reverb);
+              canopyNoise = new Tone.Noise('pink').connect(filter);
+              canopyNoise.volume.value = -28;
+            }
+
+            canopyNoise.start();
+            let step = 0;
+            canopyLoop = new Tone.Loop((time) => {
+              const notes = canopyChapters[currentCanopyChapter].notes;
+              const note = notes[step % notes.length];
+              canopySynth.triggerAttackRelease(note, '2n', time);
+              step++;
+            }, '2.4s').start(0);
+            Tone.Transport.start();
+          }
+
+          isCanopyPlaying = true;
+          playIcon.classList.add('hidden');
+          pauseIcon.classList.remove('hidden');
+          eq.classList.remove('eq-paused');
+          speakCuratorNarration(canopyChapters[currentCanopyChapter].narration);
+          showToast(`Playing ${canopyChapters[currentCanopyChapter].title}`);
+        } catch (err) {
+          showToast('Audio playback started in visual transcript mode.');
+        }
+      } else {
+        stopCanopyAudio();
+      }
+    }
+
+    function stopCanopyAudio() {
+      isCanopyPlaying = false;
+      document.getElementById('canopyPlayIcon')?.classList.remove('hidden');
+      document.getElementById('canopyPauseIcon')?.classList.add('hidden');
+      document.getElementById('canopyEq')?.classList.add('eq-paused');
+
+      if (typeof Tone !== 'undefined') {
+        try {
+          if (canopyLoop) { canopyLoop.stop(); canopyLoop.dispose(); canopyLoop = null; }
+          if (canopyNoise) { canopyNoise.stop(); }
+          Tone.Transport.stop();
+        } catch (e) {}
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    async function triggerWindChime() {
+      if (typeof Tone === 'undefined') return;
+      try {
+        await Tone.start();
+        const chime = new Tone.MetalSynth({
+          frequency: 380,
+          envelope: { attack: 0.01, decay: 1.4, release: 0.8 },
+          harmonicity: 5.1,
+          modulationIndex: 16,
+          resonance: 3200,
+          octaves: 1.2
+        }).toDestination();
+        chime.volume.value = -20;
+        const notes = ['C6', 'E6', 'G6', 'B6', 'D6'];
+        const pick = notes[Math.floor(Math.random() * notes.length)];
+        chime.triggerAttackRelease(pick, '8n');
+      } catch (e) {}
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. ACTIVITY 03: COMMUNITY DIGITAL ZINE POSTCARD BUILDER
+    // -----------------------------------------------------------------------
+    let zineState = {
+      bg: '#546B41',
+      swatchName: 'Deep Moss',
+      textColor: '#FFF8EC',
+      imageUrl: ''
+    };
+
+    function selectZineSwatch(hex, name, textColor) {
+      zineState.bg = hex;
+      zineState.swatchName = name;
+      zineState.textColor = textColor;
+
+      const card = document.getElementById('zineLiveCard');
+      card.style.backgroundColor = hex;
+      card.style.color = textColor;
+      document.getElementById('zinePreviewSwatchLabel').textContent = `Swatch: ${name} (${hex})`;
+
+      document.querySelectorAll('.zine-swatch-btn').forEach(btn => {
+        btn.classList.remove('ring-2', 'ring-[#25321B]');
+        if (btn.textContent.trim() === name) {
+          btn.classList.add('ring-2', 'ring-[#25321B]');
+        }
+      });
+    }
+
+    function handleZinePhotoUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      document.getElementById('zineFileName').textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        zineState.imageUrl = e.target.result;
+        const img = document.getElementById('zinePreviewImg');
+        const placeholder = document.getElementById('zinePreviewPlaceholder');
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function useSampleZinePhoto() {
+      // Clean botanical SVG data illustration rendered onto canvas for instant sample preview
+      const svgSample = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+        <defs>
+          <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FAEDCD"/>
+            <stop offset="100%" stop-color="#CCD5AE"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#sun)"/>
+        <circle cx="310" cy="70" r="45" fill="#FEFAE0" opacity="0.8"/>
+        <path d="M90 270 C130 180, 210 120, 300 65" stroke="#546B41" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M165 185 C120 155, 110 110, 155 95 C185 120, 185 155, 165 185 Z" fill="#546B41"/>
+        <path d="M215 142 C245 100, 295 105, 305 145 C270 165, 235 160, 215 142 Z" fill="#99AD7A"/>
+        <path d="M135 225 C175 205, 225 215, 235 250 C195 262, 155 250, 135 225 Z" fill="#546B41" opacity="0.85"/>
+      </svg>`;
+      const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgSample);
+      zineState.imageUrl = dataUrl;
+      const img = document.getElementById('zinePreviewImg');
+      const placeholder = document.getElementById('zinePreviewPlaceholder');
+      img.src = dataUrl;
+      img.classList.remove('hidden');
+      placeholder.classList.add('hidden');
+      document.getElementById('zineFileName').textContent = 'Sample_Window_Botanical.svg';
+      showToast('Sample window botanical image loaded!');
+    }
+
+    function updateZineLivePreview() {
+      const author = document.getElementById('zineAuthorInput').value.trim() || 'Curatorial Guest';
+      const title = document.getElementById('zineTitleInput').value.trim() || 'Morning Light on Monstera Leaf';
+      const caption = document.getElementById('zineCaptionInput').value.trim() || '“Spotted sunlight tracing the veins of our balcony plant before class—a quiet reminder that growth happens slowly.”';
+
+      document.getElementById('zinePreviewTitle').textContent = title;
+      document.getElementById('zinePreviewCaption').textContent = `“${caption}”`;
+      document.getElementById('zinePreviewAuthor').textContent = `— ${author}`;
+    }
+
+    function publishZineEntry(event) {
+      event.preventDefault();
+      const author = document.getElementById('zineAuthorInput').value.trim();
+      const title = document.getElementById('zineTitleInput').value.trim();
+      const caption = document.getElementById('zineCaptionInput').value.trim();
+      if (!author || !title || !caption) return;
+
+      const feed = document.getElementById('zineFeedGrid');
+      const entry = document.createElement('div');
+      entry.className = 'rounded-2xl p-4 border border-black/10 shadow-sm transition-all';
+      entry.style.backgroundColor = zineState.bg;
+      entry.style.color = zineState.textColor;
+
+      const thumbHtml = zineState.imageUrl
+        ? `<img src="${zineState.imageUrl}" alt="${escapeHtml(title)}" class="w-full h-28 object-cover rounded-xl mb-2.5 border border-white/20" />`
+        : '';
+
+      entry.innerHTML = `
+        ${thumbHtml}
+        <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider opacity-85 mb-1">
+          <span>${escapeHtml(zineState.swatchName)} • ${zineState.bg}</span>
+          <span>By ${escapeHtml(author)}</span>
+        </div>
+        <h5 class="font-display font-bold text-sm">${escapeHtml(title)}</h5>
+        <p class="text-xs opacity-90 mt-1">“${escapeHtml(caption)}”</p>
+      `;
+
+      feed.prepend(entry);
+      document.getElementById('zineTitleInput').value = '';
+      document.getElementById('zineCaptionInput').value = '';
+      showToast('Your botanical postcard was published to the Community Zine!');
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. ACTIVITY 04: CANOPY SKETCHBOOK INTERACTIVE DRAWING CANVAS
+    // -----------------------------------------------------------------------
+    let canvasEl, canvasCtx;
+    let isDrawing = false;
+    let brushMode = 'ink';
+    let brushColor = '#546B41';
+    let canvasHistory = [];
+    const paperTones = [
+      { name: 'Cornsilk', hex: '#FEFAE0' },
+      { name: 'Papaya Whip', hex: '#FAEDCD' },
+      { name: 'Soft Beige', hex: '#E9EDC9' }
+    ];
+    let currentPaperIdx = 0;
+
+    function initBotanicalCanvas() {
+      canvasEl = document.getElementById('botanicalCanvas');
+      if (!canvasEl) return;
+      canvasCtx = canvasEl.getContext('2d');
+      resizeBotanicalCanvas(true);
+
+      canvasEl.addEventListener('pointerdown', startCanvasStroke);
+      canvasEl.addEventListener('pointermove', drawCanvasStroke);
+      window.addEventListener('pointerup', endCanvasStroke);
+      window.addEventListener('resize', () => resizeBotanicalCanvas(false));
+    }
+
+    function resizeBotanicalCanvas(fillInitial) {
+      if (!canvasEl || !canvasCtx) return;
+      const rect = canvasEl.getBoundingClientRect();
+      const snapshot = !fillInitial ? canvasEl.toDataURL() : null;
+      canvasEl.width = rect.width;
+      canvasEl.height = rect.height;
+
+      canvasCtx.fillStyle = paperTones[currentPaperIdx].hex;
+      canvasCtx.fillRect(0, 0, canvasEl.width, canvasEl.height);
+
+      if (snapshot) {
+        const img = new Image();
+        img.onload = () => canvasCtx.drawImage(img, 0, 0, canvasEl.width, canvasEl.height);
+        img.src = snapshot;
+      } else {
+        saveCanvasHistory();
+      }
+    }
+
+    function saveCanvasHistory() {
+      if (!canvasEl) return;
+      if (canvasHistory.length > 15) canvasHistory.shift();
+      canvasHistory.push(canvasEl.toDataURL());
+    }
+
+    function undoCanvasStroke() {
+      if (canvasHistory.length <= 1) {
+        showToast('Nothing further to undo.');
+        return;
+      }
+      canvasHistory.pop();
+      const previous = canvasHistory[canvasHistory.length - 1];
+      const img = new Image();
+      img.onload = () => {
+        canvasCtx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+        canvasCtx.drawImage(img, 0, 0, canvasEl.width, canvasEl.height);
+      };
+      img.src = previous;
+    }
+
+    function clearBotanicalCanvas() {
+      if (!canvasEl || !canvasCtx) return;
+      canvasCtx.fillStyle = paperTones[currentPaperIdx].hex;
+      canvasCtx.fillRect(0, 0, canvasEl.width, canvasEl.height);
+      saveCanvasHistory();
+      showToast('Sketchbook canvas cleared.');
+    }
+
+    function cyclePaperTone() {
+      currentPaperIdx = (currentPaperIdx + 1) % paperTones.length;
+      document.getElementById('paperToneLabel').textContent = paperTones[currentPaperIdx].name;
+      clearBotanicalCanvas();
+    }
+
+    function setBrushMode(mode) {
+      brushMode = mode;
+      ['ink', 'watercolor', 'leaf', 'eraser'].forEach(m => {
+        const btn = document.getElementById(`brush-${m}`);
+        if (!btn) return;
+        btn.className = m === mode
+          ? 'brush-mode-btn px-3 py-1.5 rounded-xl bg-[#546B41] text-[#FFF8EC] text-xs font-semibold cursor-pointer'
+          : 'brush-mode-btn px-3 py-1.5 rounded-xl bg-[#E9EDC9] text-[#25321B] text-xs font-semibold cursor-pointer';
+      });
+    }
+
+    function setBrushColor(hex) {
+      brushColor = hex;
+      if (brushMode === 'eraser') setBrushMode('ink');
+      document.querySelectorAll('.pigment-btn').forEach(btn => {
+        btn.classList.remove('ring-2', 'ring-offset-2', 'ring-[#25321B]');
+        if (btn.getAttribute('onclick')?.includes(hex)) {
+          btn.classList.add('ring-2', 'ring-offset-2', 'ring-[#25321B]');
+        }
+      });
+    }
+
+    function getCanvasCoords(e) {
+      const rect = canvasEl.getBoundingClientRect();
+      return {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top
+      };
+    }
+
+    function drawLeafStamp(x, y, size) {
+      canvasCtx.save();
+      canvasCtx.translate(x, y);
+      canvasCtx.rotate((Math.random() - 0.5) * 1.4);
+      canvasCtx.fillStyle = brushColor;
+      canvasCtx.globalAlpha = 0.85;
+      const r = size * 2.1;
+      canvasCtx.beginPath();
+      canvasCtx.moveTo(0, -r);
+      canvasCtx.quadraticCurveTo(r * 0.9, 0, 0, r);
+      canvasCtx.quadraticCurveTo(-r * 0.9, 0, 0, -r);
+      canvasCtx.fill();
+      canvasCtx.restore();
+    }
+
+    function startCanvasStroke(e) {
+      isDrawing = true;
+      const { x, y } = getCanvasCoords(e);
+      const size = Number(document.getElementById('brushSizeSlider')?.value || 6);
+
+      if (brushMode === 'leaf') {
+        drawLeafStamp(x, y, size);
+        return;
+      }
+
+      canvasCtx.beginPath();
+      canvasCtx.moveTo(x, y);
+    }
+
+    function drawCanvasStroke(e) {
+      if (!isDrawing) return;
+      const { x, y } = getCanvasCoords(e);
+      const size = Number(document.getElementById('brushSizeSlider')?.value || 6);
+
+      if (brushMode === 'leaf') {
+        if (Math.random() > 0.65) drawLeafStamp(x, y, size);
+        return;
+      }
+
+      canvasCtx.lineCap = 'round';
+      canvasCtx.lineJoin = 'round';
+
+      if (brushMode === 'eraser') {
+        canvasCtx.globalAlpha = 1;
+        canvasCtx.strokeStyle = paperTones[currentPaperIdx].hex;
+        canvasCtx.lineWidth = size * 2.2;
+      } else if (brushMode === 'watercolor') {
+        canvasCtx.globalAlpha = 0.14;
+        canvasCtx.strokeStyle = brushColor;
+        canvasCtx.lineWidth = size * 2.6;
+      } else {
+        canvasCtx.globalAlpha = 0.95;
+        canvasCtx.strokeStyle = brushColor;
+        canvasCtx.lineWidth = size;
+      }
+
+      canvasCtx.lineTo(x, y);
+      canvasCtx.stroke();
+    }
+
+    function endCanvasStroke() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      canvasCtx.globalAlpha = 1;
+      saveCanvasHistory();
+    }
+
+    function downloadBotanicalSketch() {
+      if (!canvasEl) return;
+      const link = document.createElement('a');
+      link.download = 'Verdant_Pulse_Botanical_Sketch.png';
+      link.href = canvasEl.toDataURL('image/png');
+      link.click();
+      showToast('Sketch downloaded as PNG!');
+    }
+
+    function pinSketchToShowcase() {
+      if (!canvasEl) return;
+      const title = document.getElementById('sketchTitleInput').value.trim() || 'Untitled Botanical Study';
+      const artist = document.getElementById('sketchArtistInput').value.trim() || 'Gallery Visitor';
+      const dataUrl = canvasEl.toDataURL('image/png');
+
+      const showcase = document.getElementById('sketchShowcaseGrid');
+      const card = document.createElement('div');
+      card.className = 'rounded-2xl p-2.5 bg-white/80 border border-[#546B41]/20 shadow-sm';
+      card.innerHTML = `
+        <img src="${dataUrl}" alt="${escapeHtml(title)}" class="w-full aspect-[4/3] object-cover rounded-xl border border-black/10 mb-2" />
+        <h5 class="font-display font-bold text-xs text-[#25321B] truncate">${escapeHtml(title)}</h5>
+        <span class="block text-[10px] text-[#546B41] font-semibold">By ${escapeHtml(artist)}</span>
+      `;
+      showcase.prepend(card);
+
+      document.getElementById('sketchTitleInput').value = '';
+      showToast('Your nature illustration was pinned to the Visitor Sketchbook!');
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. ACTIVITY 01: LIVE DIGITAL REFLECTION WALL + CLIPBOARD & TOASTS
+    // -----------------------------------------------------------------------
+    function addReflectionLeaf(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('visitorNameInput');
+      const toneSelect = document.getElementById('leafToneSelect');
+      const noteInput = document.getElementById('visitorNoteInput');
+
+      const name = nameInput.value.trim();
+      const note = noteInput.value.trim();
+      const classes = toneSelect.value;
+      const label = toneSelect.options[toneSelect.selectedIndex].text;
+
+      if (!name || !note) return;
+
+      const wall = document.getElementById('reflectionWallGrid');
+      const leaf = document.createElement('div');
+      leaf.className = `rounded-2xl p-4 ${classes} border shadow-sm transition-all duration-500`;
+      leaf.innerHTML = `
+        <div class="flex items-center justify-between text-xs font-bold text-[#2E3C22] mb-1.5">
+          <span>${escapeHtml(name)}</span>
+          <span class="px-2 py-0.5 rounded-full bg-white/65 text-[10px]">${escapeHtml(label)}</span>
+        </div>
+        <p class="text-sm text-[#27341D] leading-relaxed">“${escapeHtml(note)}”</p>
+      `;
+
+      wall.prepend(leaf);
+      nameInput.value = '';
+      noteInput.value = '';
+      showToast('Your botanical reflection leaf has been planted!');
+    }
+
+    function copyAllCitations() {
+      const text = artworksData
+        .map((art, i) => `${i + 1}. ${art.citation}`)
+        .join('\n\n');
+      copyTextFallback(text, 'All APA 7th Edition citations copied to clipboard!');
+    }
+
+    function copyTextFallback(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Ready to copy.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const banner = document.getElementById('toastBanner');
+      const msgEl = document.getElementById('toastMessage');
+      if (!banner || !msgEl) return;
+
+      msgEl.textContent = message;
+      banner.classList.remove('opacity-0', 'translate-y-3');
+      banner.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('opacity-0', 'translate-y-3');
+        banner.classList.remove('opacity-100', 'translate-y-0');
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. SCROLL REVEAL OBSERVER & INITIALIZATION
+    // -----------------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      renderArtworks();
+      renderCitations();
+      initBotanicalCanvas();
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+
+      document.querySelectorAll('.reveal-on-scroll').forEach((section) => {
+        observer.observe(section);
+      });
+
+      document.getElementById('artworkModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'artworkModal') closeArtworkModal();
+      });
+      document.getElementById('audioScriptModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'audioScriptModal') closeAudioPreviewModal();
+      });
+    });
+  </script>
+</body>
+</html>
